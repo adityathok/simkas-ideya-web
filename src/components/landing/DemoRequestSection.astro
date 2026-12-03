@@ -1,0 +1,503 @@
+---
+// Functional demo request section with client-side validation, loading, and summary states.
+---
+
+<section id="minta-demo" class="section-demo" aria-labelledby="demo-heading">
+	<div class="container demo-layout">
+		<div class="demo-copy">
+			<span class="demo-index">05 / Jadwalkan Sesi Demo</span>
+			<h2 id="demo-heading">Lihat Alur SIMKAS Ideya Menggunakan Struktur Data Sekolah Anda</h2>
+			<p class="demo-lead">
+				Sampaikan jenjang dan kebutuhan pencatatan sekolah Anda. Tim kami akan menyiapkan sesi pengenalan sistem sesuai alur bendahara dan tata usaha di satuan pendidikan Anda.
+			</p>
+
+			<div class="prep-box">
+				<h3>Yang Dibahas Saat Sesi Demo</h3>
+				<ul>
+					<li>Pemetaan komponen biaya siswa (SPP, daftar ulang, uang kegiatan, atau beasiswa).</li>
+					<li>Pemisahan pos buku kas umum untuk dana sekolah, komite, dan BOS.</li>
+					<li>Format impor data siswa lama dan penomoran surat tata usaha.</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="demo-form-card">
+			<form id="demo-request-form" novalidate>
+				<div class="form-alert" id="demo-form-alert" role="alert" hidden></div>
+
+				<div class="field-group">
+					<label for="school-name">Nama Sekolah atau Yayasan <span class="req">*</span></label>
+					<input
+						type="text"
+						id="school-name"
+						name="schoolName"
+						placeholder="Contoh: SMP Harapan Nusantara"
+						required
+					/>
+					<p class="field-error" id="err-school-name" hidden></p>
+				</div>
+
+				<div class="field-row">
+					<div class="field-group">
+						<label for="school-level">Jenjang Pendidikan</label>
+						<select id="school-level" name="schoolLevel">
+							<option value="SD / MI">SD / MI</option>
+							<option value="SMP / MTs" selected>SMP / MTs</option>
+							<option value="SMA / SMK / MA">SMA / SMK / MA</option>
+							<option value="Yayasan / Multi-unit">Yayasan / Multi-unit</option>
+						</select>
+					</div>
+
+					<div class="field-group">
+						<label for="applicant-role">Peran Anda</label>
+						<select id="applicant-role" name="applicantRole">
+							<option value="Bendahara Sekolah">Bendahara Sekolah</option>
+							<option value="Kepala Sekolah">Kepala Sekolah</option>
+							<option value="Operator Tata Usaha">Operator Tata Usaha</option>
+							<option value="Pengurus Yayasan">Pengurus Yayasan</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="field-group">
+					<label for="contact-info">Kontak WhatsApp atau Email <span class="req">*</span></label>
+					<input
+						type="text"
+						id="contact-info"
+						name="contactInfo"
+						placeholder="Contoh: 0812-xxxx-xxxx atau nama@sekolah.sch.id"
+						required
+					/>
+					<p class="field-error" id="err-contact-info" hidden></p>
+				</div>
+
+				<fieldset class="needs-fieldset">
+					<legend>Fokus Kebutuhan Utama</legend>
+					<div class="checkbox-grid">
+						<label class="check-item">
+							<input type="checkbox" name="needs" value="Pembayaran SPP & Tunggakan" checked />
+							<span>Pembayaran SPP &amp; Tunggakan</span>
+						</label>
+						<label class="check-item">
+							<input type="checkbox" name="needs" value="Buku Kas Umum & Pengeluaran" />
+							<span>Buku Kas Umum &amp; Pengeluaran</span>
+						</label>
+						<label class="check-item">
+							<input type="checkbox" name="needs" value="Data Induk Siswa & Surat TU" />
+							<span>Data Induk Siswa &amp; Surat TU</span>
+						</label>
+						<label class="check-item">
+							<input type="checkbox" name="needs" value="Pemantauan Multi-unit Yayasan" />
+							<span>Pemantauan Multi-unit Yayasan</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<button type="submit" class="submit-btn" id="demo-submit-btn">
+					Kirim Permintaan Demo
+				</button>
+			</form>
+
+			<div id="demo-success-panel" class="success-panel" hidden aria-live="polite">
+				<span class="success-badge">Ringkasan Siap Dikirim</span>
+				<h3>Permintaan Demo Telah Disiapkan</h3>
+				<p class="success-note">
+					Pratinjau ini mencatat ringkasan formulir secara lokal (belum terhubung ke server pengiriman). Anda dapat menyalin ringkasan di bawah ini untuk dikirimkan kepada tim pengelola.
+				</p>
+				<pre class="summary-output" id="demo-summary-text"></pre>
+				<div class="success-actions">
+					<button type="button" class="copy-btn" id="copy-summary-btn">Salin Ringkasan</button>
+					<button type="button" class="reset-btn" id="reset-demo-btn">Buat Permintaan Baru</button>
+				</div>
+				<p class="copy-status" id="copy-status" role="status"></p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script is:inline>
+	(() => {
+		const form = document.getElementById('demo-request-form');
+		const successPanel = document.getElementById('demo-success-panel');
+		const summaryTextEl = document.getElementById('demo-summary-text');
+		const alertBox = document.getElementById('demo-form-alert');
+		const submitBtn = document.getElementById('demo-submit-btn');
+		const schoolInput = document.getElementById('school-name');
+		const contactInput = document.getElementById('contact-info');
+		const errSchool = document.getElementById('err-school-name');
+		const errContact = document.getElementById('err-contact-info');
+		const copyBtn = document.getElementById('copy-summary-btn');
+		const resetBtn = document.getElementById('reset-demo-btn');
+		const copyStatus = document.getElementById('copy-status');
+
+		if (!form || !successPanel || !summaryTextEl) return;
+
+		let lastSummary = '';
+
+		const setFieldError = (input, errEl, message) => {
+			if (!input || !errEl) return;
+			if (message) {
+				input.setAttribute('aria-invalid', 'true');
+				errEl.textContent = message;
+				errEl.hidden = false;
+			} else {
+				input.removeAttribute('aria-invalid');
+				errEl.textContent = '';
+				errEl.hidden = true;
+			}
+		};
+
+		const isValidContact = (value) => {
+			const trimmed = value.trim();
+			const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+			const digits = trimmed.replace(/\D/g, '');
+			return emailPattern.test(trimmed) || digits.length >= 9;
+		};
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			if (!schoolInput || !contactInput || !alertBox || !submitBtn) return;
+
+			const schoolName = schoolInput.value.trim();
+			const contactInfo = contactInput.value.trim();
+
+			let hasError = false;
+			if (schoolName.length < 3) {
+				setFieldError(schoolInput, errSchool, 'Isi nama sekolah atau yayasan minimal 3 karakter.');
+				hasError = true;
+			} else {
+				setFieldError(schoolInput, errSchool, '');
+			}
+
+			if (!isValidContact(contactInfo)) {
+				setFieldError(contactInput, errContact, 'Masukkan nomor WhatsApp (min. 9 digit) atau alamat email yang valid.');
+				hasError = true;
+			} else {
+				setFieldError(contactInput, errContact, '');
+			}
+
+			if (hasError) {
+				alertBox.textContent = 'Mohon lengkapi kolom wajib yang ditandai sebelum mengirim permintaan.';
+				alertBox.hidden = false;
+				return;
+			}
+
+			alertBox.hidden = true;
+			submitBtn.disabled = true;
+			submitBtn.textContent = 'Menyiapkan ringkasan...';
+
+			const formData = new FormData(form);
+			const level = String(formData.get('schoolLevel') || '');
+			const role = String(formData.get('applicantRole') || '');
+			const needs = formData.getAll('needs').map(String);
+
+			window.setTimeout(() => {
+				lastSummary = [
+					'Permintaan Demo SIMKAS Ideya',
+					`Sekolah / Yayasan : ${schoolName}`,
+					`Jenjang           : ${level}`,
+					`Peran Pemohon     : ${role}`,
+					`Kontak            : ${contactInfo}`,
+					`Kebutuhan         : ${needs.length ? needs.join(', ') : 'Penjelasan umum sistem'}`,
+				].join('\n');
+
+				summaryTextEl.textContent = lastSummary;
+				form.hidden = true;
+				successPanel.hidden = false;
+				submitBtn.disabled = false;
+				submitBtn.textContent = 'Kirim Permintaan Demo';
+				if (copyStatus) copyStatus.textContent = '';
+			}, 300);
+		});
+
+		copyBtn?.addEventListener('click', async () => {
+			if (!lastSummary || !copyStatus) return;
+			try {
+				await navigator.clipboard.writeText(lastSummary);
+				copyStatus.textContent = 'Ringkasan berhasil disalin ke papan klip.';
+			} catch {
+				copyStatus.textContent = 'Salin manual teks ringkasan di atas (akses clipboard dibatasi peramban).';
+			}
+		});
+
+		resetBtn?.addEventListener('click', () => {
+			form.reset();
+			setFieldError(schoolInput, errSchool, '');
+			setFieldError(contactInput, errContact, '');
+			if (alertBox) alertBox.hidden = true;
+			successPanel.hidden = true;
+			form.hidden = false;
+			schoolInput?.focus();
+		});
+	})();
+</script>
+
+<style>
+	.section-demo {
+		padding-block: 88px;
+		background: var(--brand-navy);
+		color: var(--brand-navy-ink);
+		border-top: 1px solid var(--rule);
+	}
+
+	.demo-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: 44px;
+		align-items: start;
+	}
+
+	.demo-index {
+		display: inline-block;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--accent-ochre-on-dark);
+		margin-bottom: 10px;
+	}
+
+	.demo-copy h2 {
+		color: var(--brand-navy-ink);
+		font-size: clamp(1.85rem, 3vw, 2.4rem);
+		margin-bottom: 14px;
+	}
+
+	.demo-lead {
+		color: var(--brand-navy-muted);
+		font-size: 1.02rem;
+		margin: 0 0 26px 0;
+	}
+
+	.prep-box {
+		padding: 20px 22px;
+		border: 1px solid rgba(255, 255, 255, 0.18);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	.prep-box h3 {
+		color: var(--brand-navy-ink);
+		font-size: 1rem;
+		margin-bottom: 12px;
+	}
+
+	.prep-box ul {
+		margin: 0;
+		padding-left: 18px;
+		color: var(--brand-navy-muted);
+		display: grid;
+		gap: 8px;
+		font-size: 0.94rem;
+	}
+
+	.demo-form-card {
+		background: var(--surface);
+		color: var(--ink-body);
+		border: 1px solid var(--rule-strong);
+		border-radius: 10px;
+		padding: 28px;
+	}
+
+	.form-alert {
+		padding: 12px 14px;
+		margin-bottom: 16px;
+		border-radius: 6px;
+		background: var(--status-err-bg);
+		color: var(--status-err-ink);
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	.field-group {
+		margin-bottom: 16px;
+	}
+
+	.field-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	label,
+	legend {
+		display: block;
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--ink);
+		margin-bottom: 6px;
+	}
+
+	.req {
+		color: var(--status-err-ink);
+	}
+
+	input[type='text'],
+	select {
+		width: 100%;
+		min-height: 44px;
+		padding: 9px 12px;
+		border: 1px solid var(--rule-strong);
+		border-radius: 6px;
+		background: var(--paper);
+		color: var(--ink);
+		font-size: 0.95rem;
+	}
+
+	input[aria-invalid='true'] {
+		border-color: var(--status-err-ink);
+	}
+
+	.field-error {
+		margin: 5px 0 0 0;
+		font-size: 0.84rem;
+		font-weight: 700;
+		color: var(--status-err-ink);
+	}
+
+	.needs-fieldset {
+		border: none;
+		padding: 0;
+		margin: 6px 0 22px 0;
+	}
+
+	.checkbox-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.check-item {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		min-height: 44px;
+		padding: 6px 10px;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+		margin: 0;
+		font-weight: 400;
+		font-size: 0.88rem;
+		color: var(--ink-body);
+		cursor: pointer;
+	}
+
+	.check-item input {
+		width: 18px;
+		height: 18px;
+		accent-color: var(--brand-pine);
+		flex-shrink: 0;
+	}
+
+	.submit-btn {
+		width: 100%;
+		min-height: 48px;
+		padding: 12px 20px;
+		border: none;
+		border-radius: 6px;
+		background: var(--brand-pine);
+		color: var(--brand-pine-ink);
+		font-size: 1rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.submit-btn:hover:not(:disabled) {
+		background: var(--brand-pine-hover);
+	}
+
+	.submit-btn:disabled {
+		opacity: 0.75;
+		cursor: wait;
+	}
+
+	.success-badge {
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 4px;
+		background: var(--status-ok-bg);
+		color: var(--status-ok-ink);
+		font-size: 0.8rem;
+		font-weight: 700;
+		margin-bottom: 10px;
+	}
+
+	.success-panel h3 {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		margin-bottom: 8px;
+	}
+
+	.success-note {
+		font-size: 0.9rem;
+		color: var(--ink-muted);
+		margin: 0 0 14px 0;
+	}
+
+	.summary-output {
+		margin: 0 0 16px 0;
+		padding: 14px;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--paper);
+		color: var(--ink);
+		font-family: monospace;
+		font-size: 0.86rem;
+		line-height: 1.55;
+		white-space: pre-wrap;
+	}
+
+	.success-actions {
+		display: flex;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
+
+	.copy-btn,
+	.reset-btn {
+		min-height: 44px;
+		padding: 0 16px;
+		border-radius: 6px;
+		font-weight: 700;
+		font-size: 0.92rem;
+		cursor: pointer;
+	}
+
+	.copy-btn {
+		border: none;
+		background: var(--brand-pine);
+		color: var(--brand-pine-ink);
+	}
+
+	.reset-btn {
+		border: 1px solid var(--rule-strong);
+		background: var(--surface);
+		color: var(--ink);
+	}
+
+	.copy-status {
+		margin: 10px 0 0 0;
+		font-size: 0.86rem;
+		color: var(--status-ok-ink);
+		min-height: 1.2em;
+	}
+
+	@media (max-width: 920px) {
+		.demo-layout {
+			grid-template-columns: 1fr;
+			gap: 32px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.section-demo {
+			padding-block: 56px;
+		}
+		.demo-form-card {
+			padding: 20px 18px;
+		}
+		.field-row,
+		.checkbox-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

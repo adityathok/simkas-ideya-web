@@ -1,0 +1,407 @@
+---
+const modules = [
+	{
+		id: 'keuangan-siswa',
+		index: '01',
+		title: 'Keuangan Siswa & SPP',
+		role: 'Bendahara & Staf Loket Pembayaran',
+		summary:
+			'Kelola tagihan rutin SPP, uang pangkal, daftar ulang, hingga biaya kegiatan per rombongan belajar tanpa menghitung ulang secara manual.',
+		capabilities: [
+			'Penetapan tarif berbeda per jenjang, angkatan, atau skema beasiswa/keringanan.',
+			'Pencatatan pembayaran penuh maupun cicilan dengan riwayat tanggal yang runtut.',
+			'Deteksi tunggakan per siswa, per kelas, dan per bulan tahun ajaran aktif.',
+			'Pencetakan kwitansi bernomor urut atau pengiriman salinan bukti bayar.',
+		],
+		outputs: ['Kwitansi Pembayaran Siswa', 'Rekap Tunggakan per Kelas', 'Kartu Kontrol SPP'],
+	},
+	{
+		id: 'buku-kas',
+		index: '02',
+		title: 'Buku Kas Umum & Pengeluaran',
+		role: 'Bendahara Sekolah & Yayasan',
+		summary:
+			'Catat seluruh kas masuk dan kas keluar operasional sekolah dengan pemisahan pos anggaran yang jelas antara sumber dana sekolah.',
+		capabilities: [
+			'Pemisahan pembukuan antara kas SPP/Komite, Dana BOS, dan pos anggaran yayasan.',
+			'Pencatatan transaksi kas tunai maupun transfer rekening bank sekolah.',
+			'Pengelompokan beban operasional (ATK, honorarium, pemeliharaan sarana, utilitas).',
+			'Rekapitulasi arus kas harian dan tutup buku bulanan untuk pemeriksaan pimpinan.',
+		],
+		outputs: ['Buku Kas Umum (BKU)', 'Laporan Arus Kas Bulanan', 'Rekap Realisasi Pos Dana'],
+	},
+	{
+		id: 'administrasi-siswa',
+		index: '03',
+		title: 'Data Induk Siswa & Arsip Surat',
+		role: 'Operator Tata Usaha (TU)',
+		summary:
+			'Jaga kerapian data kesiswaan dan administrasi surat sekolah agar informasi siswa di tata usaha selalu sinkron dengan catatan tagihan.',
+		capabilities: [
+			'Penyimpanan buku induk siswa lengkap dengan NIS, NISN, rombel, dan data wali.',
+			'Pencatatan mutasi siswa masuk, mutasi keluar, serta kenaikan kelas tahunan.',
+			'Penomoran dan pengarsipan surat masuk, surat keluar, dan surat keterangan aktif.',
+			'Pencarian cepat riwayat status akademik siswa saat wali murid berkunjung ke kantor.',
+		],
+		outputs: ['Buku Induk Kesiswaan', 'Daftar Mutasi per Semester', 'Agenda Surat Masuk & Keluar'],
+	},
+	{
+		id: 'akses-peran',
+		index: '04',
+		title: 'Kontrol Akses & Pengawasan',
+		role: 'Kepala Sekolah & Pengurus Yayasan',
+		summary:
+			'Batasi wewenang pencatatan sesuai tugas masing-masing staf sambil memberi ruang pantau langsung bagi kepala sekolah dan yayasan.',
+		capabilities: [
+			'Pembagian peran akun terpisah: Kepala Sekolah, Bendahara, Operator TU, dan Yayasan.',
+			'Jejak waktu dan pengguna pada setiap transaksi kas atau perubahan nominal tagihan.',
+			'Tampilan ringkasan khusus pimpinan untuk memantau penerimaan dan pengeluaran berjalan.',
+			'Dukungan pemantauan lebih dari satu unit jenjang dalam satu naungan yayasan.',
+		],
+		outputs: ['Ringkasan Eksekutif Pimpinan', 'Riwayat Aktivitas Pencatatan', 'Laporan Gabungan Unit'],
+	},
+];
+---
+
+<section id="modul" class="section-modules" aria-labelledby="modul-heading">
+	<div class="container">
+		<div class="section-intro">
+			<span class="section-index">02 / Cakupan Modul</span>
+			<h2 id="modul-heading">Dirancang Mengikuti Struktur Kerja Kantor Sekolah</h2>
+			<p>
+				Pilih bidang kerja di sebelah kiri untuk melihat tugas harian dan keluaran dokumen yang ditangani oleh SIMKAS Ideya.
+			</p>
+		</div>
+
+		<div class="explorer-layout" data-module-explorer>
+			<div class="module-rail" role="tablist" aria-orientation="vertical" aria-label="Daftar modul SIMKAS Ideya">
+				{modules.map((mod, idx) => (
+					<button
+						type="button"
+						role="tab"
+						id={`mod-tab-${mod.id}`}
+						aria-selected={idx === 0 ? 'true' : 'false'}
+						aria-controls={`mod-panel-${mod.id}`}
+						tabindex={idx === 0 ? 0 : -1}
+						data-module-tab={mod.id}
+						class:list={['rail-item', { 'is-active': idx === 0 }]}
+					>
+						<span class="rail-index tabular-nums">{mod.index}</span>
+						<span class="rail-title">{mod.title}</span>
+					</button>
+				))}
+			</div>
+
+			<div class="module-detail-wrap">
+				{modules.map((mod, idx) => (
+					<article
+						role="tabpanel"
+						id={`mod-panel-${mod.id}`}
+						aria-labelledby={`mod-tab-${mod.id}`}
+						data-module-panel={mod.id}
+						hidden={idx !== 0}
+						class="module-panel"
+					>
+						<div class="panel-header">
+							<span class="panel-role">Pengguna Utama: {mod.role}</span>
+							<h3>{mod.title}</h3>
+							<p class="panel-summary">{mod.summary}</p>
+						</div>
+
+						<div class="panel-columns">
+							<div>
+								<h4>Cakupan Pencatatan</h4>
+								<ul class="capability-list">
+									{mod.capabilities.map((cap) => (
+										<li>{cap}</li>
+									))}
+								</ul>
+							</div>
+
+							<aside class="output-box">
+								<h4>Keluaran Dokumen</h4>
+								<ul class="output-list">
+									{mod.outputs.map((out) => (
+										<li>{out}</li>
+									))}
+								</ul>
+							</aside>
+						</div>
+					</article>
+				))}
+			</div>
+		</div>
+	</div>
+</section>
+
+<script is:inline>
+	(() => {
+		const explorer = document.querySelector('[data-module-explorer]');
+		if (!explorer) return;
+
+		const tabs = Array.from(explorer.querySelectorAll('[data-module-tab]'));
+		const panels = Array.from(explorer.querySelectorAll('[data-module-panel]'));
+
+		const activate = (id, moveFocus = false) => {
+			tabs.forEach((tab) => {
+				const selected = tab.dataset.moduleTab === id;
+				tab.classList.toggle('is-active', selected);
+				tab.setAttribute('aria-selected', String(selected));
+				tab.tabIndex = selected ? 0 : -1;
+				if (selected && moveFocus) tab.focus();
+			});
+
+			panels.forEach((panel) => {
+				panel.hidden = panel.dataset.modulePanel !== id;
+			});
+		};
+
+		tabs.forEach((tab, idx) => {
+			tab.addEventListener('click', () => {
+				if (tab.dataset.moduleTab) activate(tab.dataset.moduleTab, false);
+			});
+
+			tab.addEventListener('keydown', (event) => {
+				let nextIdx = idx;
+				if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+					nextIdx = (idx + 1) % tabs.length;
+				} else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+					nextIdx = (idx - 1 + tabs.length) % tabs.length;
+				} else {
+					return;
+				}
+				event.preventDefault();
+				const nextId = tabs[nextIdx].dataset.moduleTab;
+				if (nextId) activate(nextId, true);
+			});
+		});
+	})();
+</script>
+
+<style>
+	.section-modules {
+		padding-block: 84px;
+		border-top: 1px solid var(--rule);
+		background: var(--paper);
+	}
+
+	.section-intro {
+		max-width: 680px;
+		margin-bottom: 36px;
+	}
+
+	.section-index {
+		display: inline-block;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--accent-ochre);
+		margin-bottom: 10px;
+		letter-spacing: 0.02em;
+	}
+
+	.section-intro h2 {
+		font-size: clamp(1.8rem, 3vw, 2.35rem);
+		margin-bottom: 12px;
+	}
+
+	.section-intro p {
+		margin: 0;
+		color: var(--ink-muted);
+	}
+
+	.explorer-layout {
+		display: grid;
+		grid-template-columns: 310px minmax(0, 1fr);
+		gap: 28px;
+		align-items: start;
+	}
+
+	.module-rail {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--rule);
+		border-radius: 8px;
+		overflow: hidden;
+		background: var(--surface);
+	}
+
+	.rail-item {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		width: 100%;
+		min-height: 58px;
+		padding: 14px 16px;
+		border: none;
+		border-bottom: 1px solid var(--rule);
+		background: transparent;
+		color: var(--ink-body);
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.rail-item:last-child {
+		border-bottom: none;
+	}
+
+	.rail-item:hover {
+		background: var(--surface-subtle);
+	}
+
+	.rail-item.is-active {
+		background: var(--brand-navy);
+		color: var(--brand-navy-ink);
+	}
+
+	.rail-index {
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--accent-ochre);
+		flex-shrink: 0;
+	}
+
+	.rail-item.is-active .rail-index {
+		color: var(--accent-ochre-on-dark);
+	}
+
+	.rail-title {
+		font-size: 0.98rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	.module-detail-wrap {
+		background: var(--surface);
+		border: 1px solid var(--rule-strong);
+		border-radius: 8px;
+		padding: 28px 30px;
+	}
+
+	.panel-header {
+		padding-bottom: 20px;
+		margin-bottom: 22px;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.panel-role {
+		display: inline-block;
+		font-size: 0.84rem;
+		font-weight: 700;
+		color: var(--brand-pine);
+		margin-bottom: 8px;
+	}
+
+	html[data-theme='dark'] .panel-role {
+		color: #6FD1B5;
+	}
+
+	.panel-header h3 {
+		font-family: var(--font-display);
+		font-size: 1.65rem;
+		margin-bottom: 10px;
+	}
+
+	.panel-summary {
+		margin: 0;
+		color: var(--ink-muted);
+		font-size: 1rem;
+	}
+
+	.panel-columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.9fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.panel-columns h4 {
+		font-size: 0.92rem;
+		color: var(--ink);
+		margin-bottom: 12px;
+	}
+
+	.capability-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 10px;
+	}
+
+	.capability-list li {
+		position: relative;
+		padding-left: 18px;
+		font-size: 0.95rem;
+		color: var(--ink-body);
+	}
+
+	.capability-list li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.65em;
+		width: 7px;
+		height: 2px;
+		background: var(--brand-pine);
+	}
+
+	html[data-theme='dark'] .capability-list li::before {
+		background: #6FD1B5;
+	}
+
+	.output-box {
+		background: var(--paper);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		padding: 16px 18px;
+	}
+
+	.output-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 8px;
+	}
+
+	.output-list li {
+		padding: 8px 10px;
+		border-radius: 4px;
+		background: var(--surface);
+		border: 1px solid var(--rule);
+		font-size: 0.88rem;
+		font-weight: 700;
+		color: var(--ink);
+	}
+
+	@media (max-width: 920px) {
+		.explorer-layout {
+			grid-template-columns: 1fr;
+		}
+		.module-rail {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.rail-item {
+			border-right: 1px solid var(--rule);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.section-modules {
+			padding-block: 56px;
+		}
+		.module-rail {
+			grid-template-columns: 1fr;
+		}
+		.rail-item {
+			border-right: none;
+		}
+		.module-detail-wrap {
+			padding: 20px 18px;
+		}
+		.panel-columns {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

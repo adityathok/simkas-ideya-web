@@ -1,0 +1,222 @@
+---
+const faqs = [
+	{
+		id: 'bos-spp',
+		question: 'Apakah pembukuan SPP/Komite dan Dana BOS bisa dipisahkan?',
+		answer:
+			'Ya. Setiap transaksi kas masuk dan kas keluar dicatat ke pos anggaran masing-masing, sehingga saldo maupun laporan realisasi Dana BOS tidak tercampur dengan dana SPP, uang kegiatan, atau kas yayasan.',
+	},
+	{
+		id: 'migrasi-excel',
+		question: 'Bagaimana jika sekolah kami sudah punya data siswa dan tunggakan di Excel?',
+		answer:
+			'Data daftar induk siswa, pembagian rombongan belajar, serta saldo awal tunggakan dapat diimpor dari berkas spreadsheet sekolah saat tahap penyiapan awal tanpa harus mengetik ulang satu per satu.',
+	},
+	{
+		id: 'perangkat-web',
+		question: 'Apakah aplikasi perlu diinstal di komputer tertentu atau di server sendiri?',
+		answer:
+			'SIMKAS Ideya berjalan melalui peramban web di laptop atau komputer kantor sekolah. Bendahara, operator tata usaha, dan kepala sekolah dapat mengakses data yang sama sesuai hak akses akunnya.',
+	},
+	{
+		id: 'hak-akses',
+		question: 'Bisakah pembagian wewenang antara Kepala Sekolah, Bendahara, dan Staf TU diatur?',
+		answer:
+			'Bisa. Akun operator tata usaha dapat difokuskan pada data kesiswaan dan arsip surat, bendahara mengelola transaksi kas dan tagihan, sedangkan kepala sekolah atau pengurus yayasan memiliki akses pantau laporan.',
+	},
+	{
+		id: 'cetak-kwitansi',
+		question: 'Bagaimana pencetakan kwitansi bagi wali murid yang membayar langsung di loket sekolah?',
+		answer:
+			'Setelah transaksi pembayaran siswa disimpan, operator loket dapat langsung mencetak tanda terima bernomor urut dalam format kertas setengah kuarto atau mengunduh salinan PDF untuk dikirim ke wali murid.',
+	},
+];
+---
+
+<section id="tanya-jawab" class="section-faq" aria-labelledby="faq-heading">
+	<div class="container faq-layout">
+		<div class="faq-intro">
+			<span class="section-index">04 / Tanya Jawab</span>
+			<h2 id="faq-heading">Hal Operasional yang Sering Ditanyakan Sekolah</h2>
+			<p>
+				Jawaban ringkas seputar pembukuan kas sekolah, migrasi berkas lama, dan pembagian peran staf kantor.
+			</p>
+			<a href="#minta-demo" class="faq-link">Ajukan pertanyaan khusus lewat formulir demo</a>
+		</div>
+
+		<div class="faq-list" data-faq-accordion>
+			{faqs.map((item, idx) => (
+				<div class="faq-item">
+					<h3>
+						<button
+							type="button"
+							class="faq-trigger"
+							id={`faq-btn-${item.id}`}
+							aria-expanded={idx === 0 ? 'true' : 'false'}
+							aria-controls={`faq-panel-${item.id}`}
+						>
+							<span class="faq-q">{item.question}</span>
+							<span class="faq-symbol" aria-hidden="true">{idx === 0 ? '-' : '+'}</span>
+						</button>
+					</h3>
+					<div
+						id={`faq-panel-${item.id}`}
+						role="region"
+						aria-labelledby={`faq-btn-${item.id}`}
+						class="faq-panel"
+						hidden={idx !== 0}
+					>
+						<p>{item.answer}</p>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<script is:inline>
+	(() => {
+		const container = document.querySelector('[data-faq-accordion]');
+		if (!container) return;
+
+		const triggers = Array.from(container.querySelectorAll('.faq-trigger'));
+
+		triggers.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const expanded = btn.getAttribute('aria-expanded') === 'true';
+				const panelId = btn.getAttribute('aria-controls');
+				const panel = panelId ? document.getElementById(panelId) : null;
+				const symbol = btn.querySelector('.faq-symbol');
+
+				if (!panel) return;
+
+				const next = !expanded;
+				btn.setAttribute('aria-expanded', String(next));
+				panel.hidden = !next;
+				if (symbol) symbol.textContent = next ? '-' : '+';
+			});
+		});
+	})();
+</script>
+
+<style>
+	.section-faq {
+		padding-block: 84px;
+		border-top: 1px solid var(--rule);
+		background: var(--paper);
+	}
+
+	.faq-layout {
+		display: grid;
+		grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.4fr);
+		gap: 44px;
+		align-items: start;
+	}
+
+	.faq-intro {
+		position: sticky;
+		top: 96px;
+	}
+
+	.section-index {
+		display: inline-block;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--accent-ochre);
+		margin-bottom: 10px;
+	}
+
+	.faq-intro h2 {
+		font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+		margin-bottom: 12px;
+	}
+
+	.faq-intro p {
+		color: var(--ink-muted);
+		margin: 0 0 18px 0;
+	}
+
+	.faq-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 700;
+		font-size: 0.95rem;
+	}
+
+	.faq-list {
+		border-top: 1px solid var(--rule-strong);
+	}
+
+	.faq-item {
+		border-bottom: 1px solid var(--rule-strong);
+	}
+
+	.faq-item h3 {
+		margin: 0;
+		font-size: 1.05rem;
+	}
+
+	.faq-trigger {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		width: 100%;
+		min-height: 60px;
+		padding: 16px 4px;
+		border: none;
+		background: transparent;
+		color: var(--ink);
+		text-align: left;
+		font-size: 1.04rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.faq-trigger:hover {
+		color: var(--brand-pine);
+	}
+
+	html[data-theme='dark'] .faq-trigger:hover {
+		color: #6FD1B5;
+	}
+
+	.faq-symbol {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border: 1px solid var(--rule-strong);
+		border-radius: 4px;
+		font-size: 1.1rem;
+		line-height: 1;
+		flex-shrink: 0;
+		color: var(--ink);
+	}
+
+	.faq-panel {
+		padding: 0 4px 20px;
+	}
+
+	.faq-panel p {
+		margin: 0;
+		color: var(--ink-body);
+		font-size: 0.96rem;
+		line-height: 1.65;
+	}
+
+	@media (max-width: 860px) {
+		.section-faq {
+			padding-block: 56px;
+		}
+		.faq-layout {
+			grid-template-columns: 1fr;
+			gap: 28px;
+		}
+		.faq-intro {
+			position: static;
+		}
+	}
+</style>

@@ -1,40 +1,163 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  Design System: SIMKAS Ideya
+  Warm Institutional Editorial & School Ledger System
+*/
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	--font-sans: var(--font-atkinson), system-ui, -apple-system, sans-serif;
+	--font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+
+	/* Warm Paper & Institutional Ink */
+	--paper: #FAF8F4;
+	--paper-alt: #EFEAE0;
+	--surface: #FFFFFF;
+	--surface-subtle: #F4F0E7;
+	--ink: #102438;
+	--ink-body: #1E2D3D;
+	--ink-muted: #49596A;
+	--rule: #D6CEC0;
+	--rule-strong: #B5AB99;
+
+	/* Core Brand Colors (2) + Single Accent (1) */
+	--brand-navy: #102438;
+	--brand-navy-ink: #FAF8F4;
+	--brand-navy-muted: #C7D3DF;
+	--brand-pine: #134E3F;
+	--brand-pine-hover: #0D3A2F;
+	--brand-pine-ink: #FFFFFF;
+	--accent-ochre: #8C4A05;
+	--accent-ochre-on-dark: #F0B45A;
+	--accent-ochre-bg: #F9EBD2;
+	--accent-ochre-border: #D99B43;
+
+	/* Functional Status Colors */
+	--status-ok-bg: #E3F2EC;
+	--status-ok-ink: #0F4B3B;
+	--status-warn-bg: #FDF0DC;
+	--status-warn-ink: #824405;
+	--status-err-bg: #FBE9E7;
+	--status-err-ink: #8E241C;
+
+	/* Elevation (selective hierarchy use only) */
+	--shadow-frame: 0 18px 40px -18px rgba(16, 36, 56, 0.16), 0 2px 6px rgba(16, 36, 56, 0.06);
+
+	/* Legacy token aliases for /blog and /about pages */
+	--accent: #134E3F;
+	--accent-dark: #0D3A2F;
+	--black: 16, 36, 56;
+	--gray: 73, 89, 106;
+	--gray-light: 214, 206, 192;
+	--gray-dark: 30, 45, 61;
+	--gray-gradient: rgba(239, 234, 224, 0.65), #FAF8F4;
+	--box-shadow: 0 12px 28px -12px rgba(16, 36, 56, 0.18);
 }
+
+html[data-theme='dark'] {
+	--paper: #0E1720;
+	--paper-alt: #14212E;
+	--surface: #182736;
+	--surface-subtle: #1D2E40;
+	--ink: #F4F1EA;
+	--ink-body: #DCE3EA;
+	--ink-muted: #A9B8C7;
+	--rule: #2A3D4F;
+	--rule-strong: #415A72;
+
+	--brand-navy: #091118;
+	--brand-navy-ink: #F4F1EA;
+	--brand-navy-muted: #B6C5D4;
+	--brand-pine: #1B6B56;
+	--brand-pine-hover: #228269;
+	--brand-pine-ink: #FFFFFF;
+	--accent-ochre: #F0B45A;
+	--accent-ochre-on-dark: #F0B45A;
+	--accent-ochre-bg: #322411;
+	--accent-ochre-border: #966622;
+
+	--status-ok-bg: #123329;
+	--status-ok-ink: #8CE0C4;
+	--status-warn-bg: #352712;
+	--status-warn-ink: #F5C370;
+	--status-err-bg: #3A1B19;
+	--status-err-ink: #F6ACA4;
+
+	--shadow-frame: 0 20px 44px -16px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+
+	--accent: #5CC4A7;
+	--accent-dark: #8CE0C4;
+	--black: 244, 241, 234;
+	--gray: 169, 184, 199;
+	--gray-light: 42, 61, 79;
+	--gray-dark: 220, 227, 234;
+	--gray-gradient: rgba(20, 33, 46, 0.7), #0E1720;
+	--box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	overflow-x: clip;
+	color-scheme: light;
+}
+
+html[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}
+
 body {
-	font-family: var(--font-atkinson);
+	font-family: var(--font-sans);
 	margin: 0;
 	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background-color: var(--paper);
+	color: var(--ink-body);
+	font-size: 17px;
+	line-height: 1.65;
+	overflow-x: clip;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
+	transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+.container {
+	width: 100%;
+	max-width: 1180px;
+	margin-inline: auto;
+	padding-inline: 24px;
+}
+
+/* Default main rule preserves compatibility for /blog and /about */
 main {
 	width: 720px;
 	max-width: calc(100% - 2em);
 	margin: auto;
 	padding: 3em 1em;
 }
+
+/* Landing page resets main to full-bleed sections */
+main.landing-main {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
 h1,
 h2,
 h3,
@@ -42,84 +165,110 @@ h4,
 h5,
 h6 {
 	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
+	color: var(--ink);
 	line-height: 1.2;
 }
-h1 {
-	font-size: 3.052em;
-}
+
+h1,
 h2 {
-	font-size: 2.441em;
+	font-family: var(--font-display);
+	font-weight: 700;
+	letter-spacing: -0.015em;
 }
-h3 {
-	font-size: 1.953em;
-}
-h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
+
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-sans);
 	font-weight: 700;
 }
+
 a {
-	color: var(--accent);
+	color: var(--brand-pine);
+	text-underline-offset: 3px;
 }
+
+html[data-theme='dark'] a {
+	color: #6FD1B5;
+}
+
 a:hover {
-	color: var(--accent);
+	color: var(--ink);
 }
-p {
-	margin-bottom: 1em;
+
+:focus-visible {
+	outline: 2px solid var(--accent-ochre);
+	outline-offset: 2px;
 }
-.prose p {
-	margin-bottom: 2em;
-}
+
+button,
+input,
+select,
 textarea {
-	width: 100%;
+	font-family: inherit;
 	font-size: 16px;
 }
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
+
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: 6px;
 }
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
 code {
 	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	background-color: var(--paper-alt);
+	border-radius: 3px;
+	font-size: 0.92em;
 }
+
 pre {
-	padding: 1.5em;
-	border-radius: 8px;
+	padding: 1.25em;
+	border-radius: 6px;
+	background-color: var(--paper-alt);
+	overflow-x: auto;
 }
+
 pre > code {
 	all: unset;
 }
+
 blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
+	border-left: 3px solid var(--brand-pine);
+	padding: 0 0 0 18px;
 	margin: 0;
-	font-size: 1.333em;
 }
+
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid var(--rule);
 }
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+
+.tabular-nums {
+	font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+	position: absolute;
+	left: 16px;
+	top: -100px;
+	z-index: 200;
+	background: var(--brand-pine);
+	color: var(--brand-pine-ink);
+	padding: 10px 16px;
+	border-radius: 4px;
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.skip-link:focus {
+	top: 12px;
 }
 
 .sr-only {
@@ -130,12 +279,16 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+	.container {
+		padding-inline: 18px;
+	}
+	main {
+		padding: 1.5em 1em;
+	}
 }

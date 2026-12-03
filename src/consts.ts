@@ -1,5 +1,5 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
-
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+// Global metadata for SIMKAS Ideya
+export const SITE_TITLE = 'SIMKAS Ideya';
+export const SITE_TAGLINE = 'Manajemen Keuangan dan Administrasi Sekolah';
+export const SITE_DESCRIPTION =
+	'Aplikasi web manajemen keuangan dan administrasi sekolah untuk pencatatan SPP, buku kas umum, data induk siswa, serta pelaporan bendahara dan kepala sekolah.';

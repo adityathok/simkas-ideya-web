@@ -1,87 +1,384 @@
 ---
 import { SITE_TITLE } from '../consts';
-import HeaderLink from './HeaderLink.astro';
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/' || pathname === '';
+const navItems = [
+	{ label: 'Simulasi', href: isHome ? '#simulasi' : '/#simulasi' },
+	{ label: 'Modul', href: isHome ? '#modul' : '/#modul' },
+	{ label: 'Alur Kerja', href: isHome ? '#alur-kerja' : '/#alur-kerja' },
+	{ label: 'Tanya Jawab', href: isHome ? '#tanya-jawab' : '/#tanya-jawab' },
+	{ label: 'Blog', href: '/blog' },
+];
+const demoHref = isHome ? '#minta-demo' : '/#minta-demo';
 ---
 
-<header>
-	<nav>
-		<h2>
-			<a href="/">{SITE_TITLE}</a>
-		</h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
+<a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+<header class="site-header">
+	<div class="container header-inner">
+		<a class="brand" href="/" aria-label={`${SITE_TITLE}, kembali ke beranda`}>
+			<svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+				<rect x="4" y="4" width="56" height="56" rx="10" fill="var(--brand-navy)" />
+				<rect x="14" y="14" width="36" height="36" rx="4" stroke="var(--brand-navy-ink)" stroke-width="3.2" />
+				<line x1="25" y1="14" x2="25" y2="50" stroke="var(--accent-ochre-on-dark)" stroke-width="3.2" />
+				<line x1="31" y1="26" x2="43" y2="26" stroke="var(--brand-navy-ink)" stroke-width="3.2" stroke-linecap="round" />
+				<line x1="31" y1="34" x2="43" y2="34" stroke="var(--brand-navy-ink)" stroke-width="3.2" stroke-linecap="round" />
+				<line x1="31" y1="42" x2="39" y2="42" stroke="var(--accent-ochre-on-dark)" stroke-width="3.2" stroke-linecap="round" />
+			</svg>
+			<span class="brand-text">
+				<span class="brand-name">{SITE_TITLE}</span>
+				<span class="brand-sub">Tata Kelola Sekolah</span>
+			</span>
+		</a>
+
+		<nav class="desktop-nav" aria-label="Navigasi utama">
+			{navItems.map((item) => {
+				const isBlogActive = item.href === '/blog' && pathname.startsWith('/blog');
+				return (
+					<a href={item.href} class:list={['nav-link', { active: isBlogActive }]}>
+						{item.label}
+					</a>
+				);
+			})}
+		</nav>
+
+		<div class="header-actions">
+			<button
+				type="button"
+				class="theme-toggle"
+				id="theme-toggle"
+				aria-pressed="false"
+				aria-label="Ganti tema tampilan"
+			>
+				<svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+				</svg>
+				<svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<path d="M20.35 15.35A9 9 0 0 1 8.65 3.65a9 9 0 1 0 11.7 11.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+				</svg>
+				<span class="theme-label" data-theme-label>Tema</span>
+			</button>
+
+			<a href={demoHref} class="header-cta">Ajukan Demo</a>
+
+			<button
+				type="button"
+				class="menu-toggle"
+				id="mobile-menu-toggle"
+				aria-expanded="false"
+				aria-controls="mobile-nav"
+				aria-label="Buka menu navigasi"
+			>
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+				</svg>
+			</button>
 		</div>
-		<div class="social-links">
-			<a href="https://m.webtoo.ls/@astro" target="_blank">
-				<span class="sr-only">Follow Astro on Mastodon</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
-					<path
-						fill="currentColor"
-						d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"
-					></path>
-				</svg>
-			</a>
-			<a href="https://twitter.com/astrodotbuild" target="_blank">
-				<span class="sr-only">Follow Astro on Twitter</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
-					<path
-						fill="currentColor"
-						d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-					></path>
-				</svg>
-			</a>
-			<a href="https://github.com/withastro/astro" target="_blank">
-				<span class="sr-only">Go to Astro's GitHub repo</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
-					<path
-						fill="currentColor"
-						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-					></path>
-				</svg>
-			</a>
+	</div>
+
+	<div class="mobile-drawer" id="mobile-nav" hidden>
+		<div class="container mobile-drawer-inner">
+			<nav class="mobile-nav-list" aria-label="Navigasi seluler">
+				{navItems.map((item) => (
+					<a href={item.href} class="mobile-nav-link">
+						{item.label}
+					</a>
+				))}
+				<a href={demoHref} class="mobile-nav-cta">
+					Ajukan Demo Sekolah
+				</a>
+			</nav>
 		</div>
-	</nav>
+	</div>
 </header>
+
+<script is:inline>
+	(() => {
+		const themeBtn = document.getElementById('theme-toggle');
+		const themeLabel = themeBtn?.querySelector('[data-theme-label]');
+
+		const syncThemeUi = (theme) => {
+			if (!themeBtn) return;
+			const isDark = theme === 'dark';
+			themeBtn.setAttribute('aria-pressed', String(isDark));
+			themeBtn.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+			if (themeLabel) {
+				themeLabel.textContent = isDark ? 'Gelap' : 'Terang';
+			}
+		};
+
+		syncThemeUi(document.documentElement.dataset.theme || 'light');
+
+		themeBtn?.addEventListener('click', () => {
+			const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+			const next = current === 'dark' ? 'light' : 'dark';
+			document.documentElement.dataset.theme = next;
+			try {
+				localStorage.setItem('simkas-theme', next);
+			} catch {}
+			syncThemeUi(next);
+		});
+
+		const menuBtn = document.getElementById('mobile-menu-toggle');
+		const drawer = document.getElementById('mobile-nav');
+
+		const closeDrawer = (restoreFocus = false) => {
+			if (!menuBtn || !drawer) return;
+			drawer.hidden = true;
+			menuBtn.setAttribute('aria-expanded', 'false');
+			menuBtn.setAttribute('aria-label', 'Buka menu navigasi');
+			if (restoreFocus) menuBtn.focus();
+		};
+
+		menuBtn?.addEventListener('click', () => {
+			if (!drawer) return;
+			const isOpen = !drawer.hidden;
+			if (isOpen) {
+				closeDrawer(false);
+			} else {
+				drawer.hidden = false;
+				menuBtn.setAttribute('aria-expanded', 'true');
+				menuBtn.setAttribute('aria-label', 'Tutup menu navigasi');
+			}
+		});
+
+		drawer?.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => closeDrawer(false));
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && drawer && !drawer.hidden) {
+				closeDrawer(true);
+			}
+		});
+	})();
+</script>
+
 <style>
-	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background-color: var(--paper);
+		border-bottom: 1px solid var(--rule);
 	}
 
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
-	nav {
+	.header-inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 16px;
+		min-height: 72px;
 	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 11px;
 		text-decoration: none;
+		color: var(--ink);
+		min-height: 44px;
+		flex-shrink: 0;
 	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
+
+	.brand:hover {
+		color: var(--ink);
 	}
-	.social-links,
-	.social-links a {
+
+	.brand-mark {
+		display: block;
+		flex-shrink: 0;
+	}
+
+	.brand-text {
 		display: flex;
+		flex-direction: column;
+		line-height: 1.15;
 	}
-	@media (max-width: 720px) {
-		.social-links {
+
+	.brand-name {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.15rem;
+		letter-spacing: -0.01em;
+		color: var(--ink);
+	}
+
+	.brand-sub {
+		font-size: 0.72rem;
+		color: var(--ink-muted);
+		font-weight: 400;
+	}
+
+	.desktop-nav {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.nav-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 13px;
+		color: var(--ink-body);
+		text-decoration: none;
+		font-size: 0.95rem;
+		font-weight: 400;
+		border-radius: 4px;
+		border-bottom: 2px solid transparent;
+	}
+
+	.nav-link:hover {
+		color: var(--ink);
+		background-color: var(--surface-subtle);
+	}
+
+	.nav-link.active {
+		color: var(--brand-pine);
+		font-weight: 700;
+		border-bottom-color: var(--brand-pine);
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	html[data-theme='dark'] .nav-link.active {
+		color: #6FD1B5;
+		border-bottom-color: #6FD1B5;
+	}
+
+	.header-actions {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		min-height: 44px;
+		min-width: 44px;
+		padding: 0 12px;
+		border: 1px solid var(--rule-strong);
+		border-radius: 6px;
+		background: var(--surface);
+		color: var(--ink);
+		cursor: pointer;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.theme-toggle:hover {
+		background: var(--surface-subtle);
+	}
+
+	.icon-moon {
+		display: none;
+	}
+
+	html[data-theme='dark'] .icon-sun {
+		display: none;
+	}
+
+	html[data-theme='dark'] .icon-moon {
+		display: block;
+	}
+
+	.header-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0 18px;
+		border-radius: 6px;
+		background: var(--brand-pine);
+		color: var(--brand-pine-ink);
+		text-decoration: none;
+		font-size: 0.94rem;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.header-cta:hover {
+		background: var(--brand-pine-hover);
+		color: var(--brand-pine-ink);
+	}
+
+	.menu-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0;
+		border: 1px solid var(--rule-strong);
+		border-radius: 6px;
+		background: var(--surface);
+		color: var(--ink);
+		cursor: pointer;
+	}
+
+	.mobile-drawer {
+		border-top: 1px solid var(--rule);
+		background: var(--surface);
+	}
+
+	.mobile-drawer-inner {
+		padding-block: 14px 20px;
+	}
+
+	.mobile-nav-list {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.mobile-nav-link {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 12px;
+		color: var(--ink);
+		text-decoration: none;
+		border-radius: 6px;
+		font-weight: 700;
+	}
+
+	.mobile-nav-link:hover {
+		background: var(--surface-subtle);
+	}
+
+	.mobile-nav-cta {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 46px;
+		margin-top: 8px;
+		padding: 0 16px;
+		background: var(--brand-pine);
+		color: var(--brand-pine-ink);
+		border-radius: 6px;
+		text-decoration: none;
+		font-weight: 700;
+	}
+
+	@media (max-width: 900px) {
+		.desktop-nav,
+		.header-cta {
 			display: none;
+		}
+		.menu-toggle {
+			display: inline-flex;
+		}
+		.theme-label {
+			display: none;
+		}
+		.theme-toggle {
+			padding: 0;
+			justify-content: center;
 		}
 	}
 </style>
