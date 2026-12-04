@@ -15,112 +15,90 @@ const demoHref = isHome ? '#minta-demo' : '/#minta-demo';
 
 <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
-<header class="site-header">
-	<div class="container header-inner">
-		<a class="brand" href="/" aria-label={`${SITE_TITLE}, kembali ke beranda`}>
-			<svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-				<rect x="4" y="4" width="56" height="56" rx="10" fill="var(--brand-navy)" />
-				<rect x="14" y="14" width="36" height="36" rx="4" stroke="var(--brand-navy-ink)" stroke-width="3.2" />
-				<line x1="25" y1="14" x2="25" y2="50" stroke="var(--accent-ochre-on-dark)" stroke-width="3.2" />
-				<line x1="31" y1="26" x2="43" y2="26" stroke="var(--brand-navy-ink)" stroke-width="3.2" stroke-linecap="round" />
-				<line x1="31" y1="34" x2="43" y2="34" stroke="var(--brand-navy-ink)" stroke-width="3.2" stroke-linecap="round" />
-				<line x1="31" y1="42" x2="39" y2="42" stroke="var(--accent-ochre-on-dark)" stroke-width="3.2" stroke-linecap="round" />
-			</svg>
-			<span class="brand-text">
-				<span class="brand-name">{SITE_TITLE}</span>
-				<span class="brand-sub">Tata Kelola Sekolah</span>
-			</span>
-		</a>
+<header class="sticky top-0 z-50 border-b border-base-300 bg-base-100">
+	<div class="navbar mx-auto min-h-18 max-w-6xl px-4 sm:px-6">
+		<div class="navbar-start gap-2">
+			<a
+				href="/"
+				aria-label={`${SITE_TITLE}, kembali ke beranda`}
+				class="inline-flex min-h-11 items-center gap-3 text-base-content no-underline"
+			>
+				<svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+					<rect x="4" y="4" width="56" height="56" class="fill-neutral" />
+					<rect x="14" y="14" width="36" height="36" class="stroke-neutral-content" stroke-width="3.2" />
+					<line x1="25" y1="14" x2="25" y2="50" class="stroke-primary" stroke-width="3.2" />
+					<line x1="31" y1="26" x2="43" y2="26" class="stroke-neutral-content" stroke-width="3.2" stroke-linecap="round" />
+					<line x1="31" y1="34" x2="43" y2="34" class="stroke-neutral-content" stroke-width="3.2" stroke-linecap="round" />
+					<line x1="31" y1="42" x2="39" y2="42" class="stroke-accent" stroke-width="3.2" stroke-linecap="round" />
+				</svg>
+				<span class="flex flex-col leading-tight">
+					<span class="font-display text-lg font-bold tracking-tight text-base-content">{SITE_TITLE}</span>
+					<span class="text-xs text-base-content/75">Tata Kelola Sekolah</span>
+				</span>
+			</a>
+		</div>
 
-		<nav class="desktop-nav" aria-label="Navigasi utama">
-			{navItems.map((item) => {
-				const isBlogActive = item.href === '/blog' && pathname.startsWith('/blog');
-				return (
-					<a href={item.href} class:list={['nav-link', { active: isBlogActive }]}>
-						{item.label}
-					</a>
-				);
-			})}
+		<nav class="navbar-center hidden lg:flex" aria-label="Navigasi utama">
+			<ul class="menu menu-horizontal gap-1 px-1">
+				{navItems.map((item) => {
+					const isBlogActive = item.href === '/blog' && pathname.startsWith('/blog');
+					return (
+						<li>
+							<a
+								href={item.href}
+								class:list={[
+									'min-h-11 items-center font-medium text-base-content/90 hover:bg-base-200 hover:text-base-content',
+									{ 'border-b-2 border-primary font-bold text-base-content': isBlogActive },
+								]}
+							>
+								{item.label}
+							</a>
+						</li>
+					);
+				})}
+			</ul>
 		</nav>
 
-		<div class="header-actions">
-			<button
-				type="button"
-				class="theme-toggle"
-				id="theme-toggle"
-				aria-pressed="false"
-				aria-label="Ganti tema tampilan"
-			>
-				<svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-					<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
-					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-				</svg>
-				<svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-					<path d="M20.35 15.35A9 9 0 0 1 8.65 3.65a9 9 0 1 0 11.7 11.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-				</svg>
-				<span class="theme-label" data-theme-label>Tema</span>
-			</button>
-
-			<a href={demoHref} class="header-cta">Ajukan Demo</a>
+		<div class="navbar-end gap-2">
+			<a href={demoHref} class="btn btn-primary hidden min-h-11 px-4 font-bold lg:inline-flex">
+				Ajukan Demo
+			</a>
 
 			<button
 				type="button"
-				class="menu-toggle"
+				class="btn btn-outline btn-square min-h-11 min-w-11 border-base-300 lg:hidden"
 				id="mobile-menu-toggle"
 				aria-expanded="false"
 				aria-controls="mobile-nav"
 				aria-label="Buka menu navigasi"
 			>
-				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+				<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 					<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
 				</svg>
 			</button>
 		</div>
 	</div>
 
-	<div class="mobile-drawer" id="mobile-nav" hidden>
-		<div class="container mobile-drawer-inner">
-			<nav class="mobile-nav-list" aria-label="Navigasi seluler">
+	<div class="border-t border-base-300 bg-base-100 lg:hidden" id="mobile-nav" hidden>
+		<nav class="mx-auto max-w-6xl px-4 py-4 sm:px-6" aria-label="Navigasi seluler">
+			<ul class="menu w-full gap-1 p-0">
 				{navItems.map((item) => (
-					<a href={item.href} class="mobile-nav-link">
-						{item.label}
-					</a>
+					<li>
+						<a href={item.href} class="min-h-11 items-center font-bold text-base-content">
+							{item.label}
+						</a>
+					</li>
 				))}
-				<a href={demoHref} class="mobile-nav-cta">
-					Ajukan Demo Sekolah
-				</a>
-			</nav>
-		</div>
+			</ul>
+			<a href={demoHref} class="btn btn-primary btn-block mt-3 min-h-11 font-bold">
+				Ajukan Demo Sekolah
+			</a>
+		</nav>
 	</div>
 </header>
 
 <script is:inline>
 	(() => {
-		const themeBtn = document.getElementById('theme-toggle');
-		const themeLabel = themeBtn?.querySelector('[data-theme-label]');
-
-		const syncThemeUi = (theme) => {
-			if (!themeBtn) return;
-			const isDark = theme === 'dark';
-			themeBtn.setAttribute('aria-pressed', String(isDark));
-			themeBtn.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
-			if (themeLabel) {
-				themeLabel.textContent = isDark ? 'Gelap' : 'Terang';
-			}
-		};
-
-		syncThemeUi(document.documentElement.dataset.theme || 'light');
-
-		themeBtn?.addEventListener('click', () => {
-			const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-			const next = current === 'dark' ? 'light' : 'dark';
-			document.documentElement.dataset.theme = next;
-			try {
-				localStorage.setItem('simkas-theme', next);
-			} catch {}
-			syncThemeUi(next);
-		});
-
 		const menuBtn = document.getElementById('mobile-menu-toggle');
 		const drawer = document.getElementById('mobile-nav');
 
@@ -155,230 +133,3 @@ const demoHref = isHome ? '#minta-demo' : '/#minta-demo';
 		});
 	})();
 </script>
-
-<style>
-	.site-header {
-		position: sticky;
-		top: 0;
-		z-index: 100;
-		background-color: var(--paper);
-		border-bottom: 1px solid var(--rule);
-	}
-
-	.header-inner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		min-height: 72px;
-	}
-
-	.brand {
-		display: inline-flex;
-		align-items: center;
-		gap: 11px;
-		text-decoration: none;
-		color: var(--ink);
-		min-height: 44px;
-		flex-shrink: 0;
-	}
-
-	.brand:hover {
-		color: var(--ink);
-	}
-
-	.brand-mark {
-		display: block;
-		flex-shrink: 0;
-	}
-
-	.brand-text {
-		display: flex;
-		flex-direction: column;
-		line-height: 1.15;
-	}
-
-	.brand-name {
-		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: 1.15rem;
-		letter-spacing: -0.01em;
-		color: var(--ink);
-	}
-
-	.brand-sub {
-		font-size: 0.72rem;
-		color: var(--ink-muted);
-		font-weight: 400;
-	}
-
-	.desktop-nav {
-		display: flex;
-		align-items: center;
-		gap: 4px;
-	}
-
-	.nav-link {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 13px;
-		color: var(--ink-body);
-		text-decoration: none;
-		font-size: 0.95rem;
-		font-weight: 400;
-		border-radius: 4px;
-		border-bottom: 2px solid transparent;
-	}
-
-	.nav-link:hover {
-		color: var(--ink);
-		background-color: var(--surface-subtle);
-	}
-
-	.nav-link.active {
-		color: var(--brand-pine);
-		font-weight: 700;
-		border-bottom-color: var(--brand-pine);
-		border-bottom-left-radius: 0;
-		border-bottom-right-radius: 0;
-	}
-
-	html[data-theme='dark'] .nav-link.active {
-		color: #6FD1B5;
-		border-bottom-color: #6FD1B5;
-	}
-
-	.header-actions {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-	}
-
-	.theme-toggle {
-		display: inline-flex;
-		align-items: center;
-		gap: 7px;
-		min-height: 44px;
-		min-width: 44px;
-		padding: 0 12px;
-		border: 1px solid var(--rule-strong);
-		border-radius: 6px;
-		background: var(--surface);
-		color: var(--ink);
-		cursor: pointer;
-		font-size: 0.875rem;
-		font-weight: 700;
-	}
-
-	.theme-toggle:hover {
-		background: var(--surface-subtle);
-	}
-
-	.icon-moon {
-		display: none;
-	}
-
-	html[data-theme='dark'] .icon-sun {
-		display: none;
-	}
-
-	html[data-theme='dark'] .icon-moon {
-		display: block;
-	}
-
-	.header-cta {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 44px;
-		padding: 0 18px;
-		border-radius: 6px;
-		background: var(--brand-pine);
-		color: var(--brand-pine-ink);
-		text-decoration: none;
-		font-size: 0.94rem;
-		font-weight: 700;
-		white-space: nowrap;
-	}
-
-	.header-cta:hover {
-		background: var(--brand-pine-hover);
-		color: var(--brand-pine-ink);
-	}
-
-	.menu-toggle {
-		display: none;
-		align-items: center;
-		justify-content: center;
-		min-width: 44px;
-		min-height: 44px;
-		padding: 0;
-		border: 1px solid var(--rule-strong);
-		border-radius: 6px;
-		background: var(--surface);
-		color: var(--ink);
-		cursor: pointer;
-	}
-
-	.mobile-drawer {
-		border-top: 1px solid var(--rule);
-		background: var(--surface);
-	}
-
-	.mobile-drawer-inner {
-		padding-block: 14px 20px;
-	}
-
-	.mobile-nav-list {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-	}
-
-	.mobile-nav-link {
-		display: flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 12px;
-		color: var(--ink);
-		text-decoration: none;
-		border-radius: 6px;
-		font-weight: 700;
-	}
-
-	.mobile-nav-link:hover {
-		background: var(--surface-subtle);
-	}
-
-	.mobile-nav-cta {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 46px;
-		margin-top: 8px;
-		padding: 0 16px;
-		background: var(--brand-pine);
-		color: var(--brand-pine-ink);
-		border-radius: 6px;
-		text-decoration: none;
-		font-weight: 700;
-	}
-
-	@media (max-width: 900px) {
-		.desktop-nav,
-		.header-cta {
-			display: none;
-		}
-		.menu-toggle {
-			display: inline-flex;
-		}
-		.theme-label {
-			display: none;
-		}
-		.theme-toggle {
-			padding: 0;
-			justify-content: center;
-		}
-	}
-</style>

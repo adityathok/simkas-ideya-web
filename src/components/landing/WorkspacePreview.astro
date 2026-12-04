@@ -1,18 +1,20 @@
 ---
-// Interactive simulation of SIMKAS Ideya workspace with populated, empty, loading, and error states.
+// Interactive simulation of SIMKAS Ideya workspace styled with daisyUI 5 + Tailwind CSS.
 ---
 
-<div class="workspace-frame" id="simulasi" aria-labelledby="simulasi-title">
-	<div class="workspace-topbar">
-		<div class="workspace-title-group">
-			<span class="workspace-dot" aria-hidden="true"></span>
-			<span id="simulasi-title" class="workspace-name">SIMKAS Ideya · Ruang Kerja Web</span>
+<div class="card card-border border-base-300 bg-base-100 text-base-content" id="simulasi" aria-labelledby="simulasi-title">
+	<div class="flex flex-wrap items-center justify-between gap-3 bg-neutral px-4 py-3 text-neutral-content">
+		<div class="flex items-center gap-2.5">
+			<span class="inline-block h-2.5 w-2.5 bg-primary" aria-hidden="true"></span>
+			<span id="simulasi-title" class="text-sm font-bold tracking-wide">SIMKAS Ideya · Ruang Kerja Web</span>
 		</div>
-		<span class="simulation-tag">Simulasi (Data Contoh)</span>
+		<span class="badge badge-sm border-neutral-content/35 bg-neutral text-neutral-content font-bold">
+			Simulasi (Data Contoh)
+		</span>
 	</div>
 
-	<div class="workspace-controls">
-		<div class="tab-bar" role="tablist" aria-label="Pilih modul simulasi">
+	<div class="border-b border-base-300 bg-base-200 px-4 pt-3">
+		<div class="tabs tabs-border flex-wrap" role="tablist" aria-label="Pilih modul simulasi">
 			<button
 				type="button"
 				role="tab"
@@ -20,7 +22,7 @@
 				aria-selected="true"
 				aria-controls="panel-simulasi"
 				data-sim-tab="spp"
-				class="sim-tab is-active"
+				class="tab tab-active min-h-11 font-bold"
 			>
 				Pembayaran SPP
 			</button>
@@ -31,7 +33,7 @@
 				aria-selected="false"
 				aria-controls="panel-simulasi"
 				data-sim-tab="bku"
-				class="sim-tab"
+				class="tab min-h-11 font-bold"
 				tabindex="-1"
 			>
 				Buku Kas Umum
@@ -43,35 +45,36 @@
 				aria-selected="false"
 				aria-controls="panel-simulasi"
 				data-sim-tab="siswa"
-				class="sim-tab"
+				class="tab min-h-11 font-bold"
 				tabindex="-1"
 			>
 				Administrasi Siswa
 			</button>
 		</div>
 
-		<div class="toolbar-row">
-			<label class="search-field">
+		<div class="flex flex-wrap items-center justify-between gap-3 py-3">
+			<label class="min-w-0 flex-1 basis-52">
 				<span class="sr-only">Cari data simulasi</span>
 				<input
 					type="search"
 					id="sim-search"
+					class="input input-bordered min-h-11 w-full bg-base-100 text-sm"
 					placeholder="Cari nama, kode, atau uraian..."
 					autocomplete="off"
 				/>
 			</label>
 
-			<div class="state-switcher" role="group" aria-label="Simulasi kondisi tampilan data">
-				<button type="button" class="state-btn is-active" data-sim-state="ready" aria-pressed="true">
+			<div class="join" role="group" aria-label="Simulasi kondisi tampilan data">
+				<button type="button" class="btn btn-sm btn-neutral join-item min-h-11 px-3 text-xs font-bold" data-sim-state="ready" aria-pressed="true">
 					Terisi
 				</button>
-				<button type="button" class="state-btn" data-sim-state="empty" aria-pressed="false">
+				<button type="button" class="btn btn-sm btn-outline join-item min-h-11 border-base-300 bg-base-100 px-3 text-xs font-bold" data-sim-state="empty" aria-pressed="false">
 					Kosong
 				</button>
-				<button type="button" class="state-btn" data-sim-state="loading" aria-pressed="false">
+				<button type="button" class="btn btn-sm btn-outline join-item min-h-11 border-base-300 bg-base-100 px-3 text-xs font-bold" data-sim-state="loading" aria-pressed="false">
 					Memuat
 				</button>
-				<button type="button" class="state-btn" data-sim-state="error" aria-pressed="false">
+				<button type="button" class="btn btn-sm btn-outline join-item min-h-11 border-base-300 bg-base-100 px-3 text-xs font-bold" data-sim-state="error" aria-pressed="false">
 					Gagal
 				</button>
 			</div>
@@ -82,11 +85,11 @@
 		id="panel-simulasi"
 		role="tabpanel"
 		aria-labelledby="tab-spp"
-		class="workspace-body"
+		class="card-body gap-4 p-4 sm:p-5"
 		tabindex="0"
 	>
-		<div class="summary-strip" data-sim-summary></div>
-		<div class="ledger-viewport" data-sim-viewport aria-live="polite"></div>
+		<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3" data-sim-summary></div>
+		<div data-sim-viewport aria-live="polite"></div>
 	</div>
 </div>
 
@@ -107,7 +110,7 @@
 						item: 'SPP Oktober',
 						amount: 'Rp 350.000',
 						status: 'Lunas',
-						tone: 'ok',
+						badge: 'badge-success',
 					},
 					{
 						primary: 'Siti Nurhaliza',
@@ -115,7 +118,7 @@
 						item: 'SPP Oktober + Praktikum',
 						amount: 'Rp 425.000',
 						status: 'Cicilan 1',
-						tone: 'warn',
+						badge: 'badge-warning',
 					},
 					{
 						primary: 'Bagas Pratama',
@@ -123,7 +126,7 @@
 						item: 'SPP September - Oktober',
 						amount: 'Rp 700.000',
 						status: 'Menunggu',
-						tone: 'err',
+						badge: 'badge-error',
 					},
 				],
 			},
@@ -141,7 +144,7 @@
 						item: 'Setoran loket pembayaran kelas VII',
 						amount: '+ Rp 4.550.000',
 						status: 'Masuk',
-						tone: 'ok',
+						badge: 'badge-success',
 					},
 					{
 						primary: '03 Okt · KK-042',
@@ -149,7 +152,7 @@
 						item: 'Pengadaan kertas & ATK ujian tengah semester',
 						amount: '- Rp 1.280.000',
 						status: 'Keluar',
-						tone: 'warn',
+						badge: 'badge-warning',
 					},
 					{
 						primary: '02 Okt · KK-041',
@@ -157,7 +160,7 @@
 						item: 'Pembayaran tagihan listrik & internet sekolah',
 						amount: '- Rp 1.650.000',
 						status: 'Keluar',
-						tone: 'warn',
+						badge: 'badge-warning',
 					},
 				],
 			},
@@ -175,7 +178,7 @@
 						item: 'KK, Akta, Kartu Pelajar',
 						amount: 'Lengkap',
 						status: 'Aktif',
-						tone: 'ok',
+						badge: 'badge-success',
 					},
 					{
 						primary: 'Rizky Ramadhan',
@@ -183,7 +186,7 @@
 						item: 'Surat Pindah Masuk (No. 018/TU)',
 						amount: 'Verifikasi TU',
 						status: 'Mutasi Masuk',
-						tone: 'warn',
+						badge: 'badge-warning',
 					},
 					{
 						primary: 'Nadia Permata',
@@ -191,7 +194,7 @@
 						item: 'Surat Keterangan Aktif Sekolah',
 						amount: 'Siap Cetak',
 						status: 'Arsip',
-						tone: 'ok',
+						badge: 'badge-info',
 					},
 				],
 			},
@@ -223,9 +226,9 @@
 			summaryEl.innerHTML = data.summary
 				.map(
 					(item) => `
-					<div class="summary-cell">
-						<span class="summary-label">${escapeHtml(item.label)}</span>
-						<strong class="summary-value">${escapeHtml(item.value)}</strong>
+					<div class="border border-base-300 bg-base-200 px-3 py-2.5">
+						<span class="block text-xs text-base-content/70">${escapeHtml(item.label)}</span>
+						<strong class="block text-sm text-base-content">${escapeHtml(item.value)}</strong>
 					</div>
 				`
 				)
@@ -233,11 +236,11 @@
 
 			if (activeState === 'loading') {
 				viewportEl.innerHTML = `
-					<div class="sim-feedback sim-loading" role="status">
-						<span class="loader-ring" aria-hidden="true"></span>
+					<div class="flex items-center gap-4 border border-base-300 bg-base-200 p-5" role="status">
+						<span class="loading loading-spinner loading-md text-primary shrink-0" aria-hidden="true"></span>
 						<div>
-							<p class="feedback-title">Memuat catatan pembukuan...</p>
-							<p class="feedback-desc">Menampilkan indikator proses saat data periode sedang diambil dari server sekolah.</p>
+							<p class="font-bold text-base-content">Memuat catatan pembukuan...</p>
+							<p class="text-sm text-base-content/75">Menampilkan indikator proses saat data periode sedang diambil dari server sekolah.</p>
 						</div>
 					</div>
 				`;
@@ -246,12 +249,14 @@
 
 			if (activeState === 'error') {
 				viewportEl.innerHTML = `
-					<div class="sim-feedback sim-error" role="alert">
+					<div class="alert alert-error flex-wrap justify-between" role="alert">
 						<div>
-							<p class="feedback-title">Koneksi ke basis data terputus</p>
-							<p class="feedback-desc">Data tidak hilang. Periksa jaringan lokal sekolah lalu muat ulang tampilan.</p>
+							<p class="font-bold">Koneksi ke basis data terputus</p>
+							<p class="text-sm">Data tidak hilang. Periksa jaringan lokal sekolah lalu muat ulang tampilan.</p>
 						</div>
-						<button type="button" class="feedback-action" data-sim-retry>Muat Ulang Data</button>
+						<button type="button" class="btn btn-sm min-h-11 bg-base-100 text-base-content border-base-300 font-bold" data-sim-retry>
+							Muat Ulang Data
+						</button>
 					</div>
 				`;
 				viewportEl.querySelector('[data-sim-retry]')?.addEventListener('click', () => {
@@ -273,16 +278,16 @@
 			if (filteredRows.length === 0) {
 				const isFiltered = activeState === 'ready' && query.length > 0;
 				viewportEl.innerHTML = `
-					<div class="sim-feedback sim-empty">
+					<div class="flex flex-wrap items-center justify-between gap-4 border border-dashed border-base-300 bg-base-200 p-5">
 						<div>
-							<p class="feedback-title">${isFiltered ? 'Tidak ada catatan yang cocok' : 'Belum ada transaksi pada periode ini'}</p>
-							<p class="feedback-desc">${
+							<p class="font-bold text-base-content">${isFiltered ? 'Tidak ada catatan yang cocok' : 'Belum ada transaksi pada periode ini'}</p>
+							<p class="text-sm text-base-content/75">${
 								isFiltered
 									? `Pencarian "${escapeHtml(searchQuery)}" tidak ditemukan pada daftar contoh.`
 									: 'Saat tahun ajaran baru dimulai, daftar transaksi akan muncul di sini setelah pencatatan pertama.'
 							}</p>
 						</div>
-						<button type="button" class="feedback-action" data-sim-reset>
+						<button type="button" class="btn btn-outline min-h-11 border-base-300 bg-base-100 font-bold" data-sim-reset>
 							${isFiltered ? 'Hapus Pencarian' : 'Tampilkan Contoh Data'}
 						</button>
 					</div>
@@ -300,27 +305,33 @@
 			}
 
 			viewportEl.innerHTML = `
-				<div class="ledger-list" role="table" aria-label="Tabel simulasi data contoh">
-					<div class="ledger-head" role="row">
-						${data.columns.map((col) => `<span role="columnheader">${escapeHtml(col)}</span>`).join('')}
-					</div>
-					${filteredRows
-						.map(
-							(row) => `
-							<div class="ledger-row" role="row">
-								<div class="cell-main" role="cell">
-									<strong>${escapeHtml(row.primary)}</strong>
-									<span>${escapeHtml(row.secondary)}</span>
-								</div>
-								<div class="cell-item" role="cell">${escapeHtml(row.item)}</div>
-								<div class="cell-amount tabular-nums" role="cell">${escapeHtml(row.amount)}</div>
-								<div class="cell-status" role="cell">
-									<span class="status-tag status-${row.tone}">${escapeHtml(row.status)}</span>
-								</div>
-							</div>
-						`
-						)
-						.join('')}
+				<div class="overflow-x-auto border border-base-300">
+					<table class="table table-zebra w-full" aria-label="Tabel simulasi data contoh">
+						<thead class="bg-base-200 text-base-content">
+							<tr>
+								${data.columns.map((col) => `<th class="text-xs font-bold uppercase tracking-wide">${escapeHtml(col)}</th>`).join('')}
+							</tr>
+						</thead>
+						<tbody>
+							${filteredRows
+								.map(
+									(row) => `
+									<tr>
+										<td>
+											<div class="font-bold text-base-content">${escapeHtml(row.primary)}</div>
+											<div class="text-xs text-base-content/70">${escapeHtml(row.secondary)}</div>
+										</td>
+										<td class="text-sm">${escapeHtml(row.item)}</td>
+										<td class="tabular-nums whitespace-nowrap font-bold">${escapeHtml(row.amount)}</td>
+										<td>
+											<span class="badge ${row.badge} badge-sm font-bold whitespace-nowrap">${escapeHtml(row.status)}</span>
+										</td>
+									</tr>
+								`
+								)
+								.join('')}
+						</tbody>
+					</table>
 				</div>
 			`;
 		};
@@ -328,7 +339,7 @@
 		const syncTabButtons = () => {
 			tabs.forEach((btn) => {
 				const selected = btn.dataset.simTab === activeTab;
-				btn.classList.toggle('is-active', selected);
+				btn.classList.toggle('tab-active', selected);
 				btn.setAttribute('aria-selected', String(selected));
 				btn.tabIndex = selected ? 0 : -1;
 			});
@@ -337,7 +348,10 @@
 		const syncStateButtons = () => {
 			stateBtns.forEach((btn) => {
 				const active = btn.dataset.simState === activeState;
-				btn.classList.toggle('is-active', active);
+				btn.classList.toggle('btn-neutral', active);
+				btn.classList.toggle('btn-outline', !active);
+				btn.classList.toggle('border-base-300', !active);
+				btn.classList.toggle('bg-base-100', !active);
 				btn.setAttribute('aria-pressed', String(active));
 			});
 		};
@@ -383,360 +397,3 @@
 		render();
 	})();
 </script>
-
-<style>
-	.workspace-frame {
-		background: var(--surface);
-		border: 1px solid var(--rule-strong);
-		border-radius: 10px;
-		box-shadow: var(--shadow-frame);
-		overflow: hidden;
-	}
-
-	.workspace-topbar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		padding: 12px 18px;
-		background: var(--brand-navy);
-		color: var(--brand-navy-ink);
-		flex-wrap: wrap;
-	}
-
-	.workspace-title-group {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-	}
-
-	.workspace-dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 2px;
-		background: var(--accent-ochre-on-dark);
-		flex-shrink: 0;
-	}
-
-	.workspace-name {
-		font-size: 0.9rem;
-		font-weight: 700;
-		letter-spacing: 0.01em;
-	}
-
-	.simulation-tag {
-		font-size: 0.78rem;
-		font-weight: 700;
-		padding: 4px 10px;
-		border-radius: 4px;
-		background: rgba(255, 255, 255, 0.12);
-		color: var(--accent-ochre-on-dark);
-		border: 1px solid rgba(240, 180, 90, 0.35);
-	}
-
-	.workspace-controls {
-		padding: 14px 18px 0;
-		border-bottom: 1px solid var(--rule);
-		background: var(--surface-subtle);
-	}
-
-	.tab-bar {
-		display: flex;
-		gap: 6px;
-		flex-wrap: wrap;
-	}
-
-	.sim-tab {
-		min-height: 44px;
-		padding: 0 14px;
-		border: 1px solid transparent;
-		border-bottom: none;
-		border-radius: 6px 6px 0 0;
-		background: transparent;
-		color: var(--ink-muted);
-		font-size: 0.9rem;
-		font-weight: 700;
-		cursor: pointer;
-	}
-
-	.sim-tab:hover {
-		color: var(--ink);
-		background: var(--paper-alt);
-	}
-
-	.sim-tab.is-active {
-		background: var(--surface);
-		color: var(--brand-pine);
-		border-color: var(--rule);
-		box-shadow: inset 0 2px 0 var(--brand-pine);
-	}
-
-	html[data-theme='dark'] .sim-tab.is-active {
-		color: #6FD1B5;
-		box-shadow: inset 0 2px 0 #6FD1B5;
-	}
-
-	.toolbar-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		padding: 12px 0;
-		flex-wrap: wrap;
-	}
-
-	.search-field {
-		flex: 1 1 210px;
-		min-width: 0;
-	}
-
-	.search-field input {
-		width: 100%;
-		min-height: 44px;
-		padding: 8px 12px;
-		border: 1px solid var(--rule-strong);
-		border-radius: 6px;
-		background: var(--surface);
-		color: var(--ink);
-		font-size: 0.92rem;
-	}
-
-	.search-field input::placeholder {
-		color: var(--ink-muted);
-	}
-
-	.state-switcher {
-		display: inline-flex;
-		border: 1px solid var(--rule-strong);
-		border-radius: 6px;
-		overflow: hidden;
-		background: var(--surface);
-	}
-
-	.state-btn {
-		min-height: 44px;
-		padding: 0 11px;
-		border: none;
-		border-right: 1px solid var(--rule);
-		background: transparent;
-		color: var(--ink-muted);
-		font-size: 0.82rem;
-		font-weight: 700;
-		cursor: pointer;
-	}
-
-	.state-btn:last-child {
-		border-right: none;
-	}
-
-	.state-btn:hover {
-		background: var(--surface-subtle);
-		color: var(--ink);
-	}
-
-	.state-btn.is-active {
-		background: var(--brand-navy);
-		color: var(--brand-navy-ink);
-	}
-
-	.workspace-body {
-		padding: 16px 18px 20px;
-	}
-
-	.summary-strip {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 10px;
-		margin-bottom: 14px;
-	}
-
-	:global(.summary-cell) {
-		padding: 10px 12px;
-		border: 1px solid var(--rule);
-		border-radius: 6px;
-		background: var(--paper);
-	}
-
-	:global(.summary-label) {
-		display: block;
-		font-size: 0.76rem;
-		color: var(--ink-muted);
-		margin-bottom: 2px;
-	}
-
-	:global(.summary-value) {
-		display: block;
-		font-size: 0.9rem;
-		color: var(--ink);
-	}
-
-	:global(.ledger-list) {
-		border: 1px solid var(--rule);
-		border-radius: 6px;
-		overflow: hidden;
-	}
-
-	:global(.ledger-head) {
-		display: grid;
-		grid-template-columns: 1.5fr 1.2fr 1fr auto;
-		gap: 12px;
-		padding: 10px 14px;
-		background: var(--paper-alt);
-		border-bottom: 1px solid var(--rule);
-		font-size: 0.78rem;
-		font-weight: 700;
-		color: var(--ink-muted);
-	}
-
-	:global(.ledger-row) {
-		display: grid;
-		grid-template-columns: 1.5fr 1.2fr 1fr auto;
-		gap: 12px;
-		align-items: center;
-		padding: 12px 14px;
-		border-bottom: 1px solid var(--rule);
-		font-size: 0.9rem;
-	}
-
-	:global(.ledger-row:last-child) {
-		border-bottom: none;
-	}
-
-	:global(.cell-main strong) {
-		display: block;
-		color: var(--ink);
-		font-size: 0.93rem;
-	}
-
-	:global(.cell-main span) {
-		display: block;
-		font-size: 0.78rem;
-		color: var(--ink-muted);
-	}
-
-	:global(.cell-item) {
-		color: var(--ink-body);
-		font-size: 0.88rem;
-	}
-
-	:global(.cell-amount) {
-		font-weight: 700;
-		color: var(--ink);
-		white-space: nowrap;
-	}
-
-	:global(.status-tag) {
-		display: inline-block;
-		padding: 4px 9px;
-		border-radius: 4px;
-		font-size: 0.78rem;
-		font-weight: 700;
-		white-space: nowrap;
-	}
-
-	:global(.status-ok) {
-		background: var(--status-ok-bg);
-		color: var(--status-ok-ink);
-	}
-
-	:global(.status-warn) {
-		background: var(--status-warn-bg);
-		color: var(--status-warn-ink);
-	}
-
-	:global(.status-err) {
-		background: var(--status-err-bg);
-		color: var(--status-err-ink);
-	}
-
-	:global(.sim-feedback) {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 24px 18px;
-		border: 1px dashed var(--rule-strong);
-		border-radius: 6px;
-		background: var(--paper);
-		flex-wrap: wrap;
-	}
-
-	:global(.sim-error) {
-		border-style: solid;
-		border-color: var(--status-err-ink);
-		background: var(--status-err-bg);
-	}
-
-	:global(.sim-loading) {
-		justify-content: flex-start;
-	}
-
-	:global(.loader-ring) {
-		width: 24px;
-		height: 24px;
-		border-radius: 50%;
-		border: 3px solid var(--rule-strong);
-		border-top-color: var(--brand-pine);
-		animation: sim-spin 0.8s linear infinite;
-		flex-shrink: 0;
-	}
-
-	@keyframes sim-spin {
-		to {
-			transform: rotate(360deg);
-		}
-	}
-
-	:global(.feedback-title) {
-		margin: 0 0 4px 0;
-		font-weight: 700;
-		color: var(--ink);
-		font-size: 0.96rem;
-	}
-
-	:global(.feedback-desc) {
-		margin: 0;
-		font-size: 0.88rem;
-		color: var(--ink-muted);
-	}
-
-	:global(.sim-error .feedback-title),
-	:global(.sim-error .feedback-desc) {
-		color: var(--status-err-ink);
-	}
-
-	:global(.feedback-action) {
-		min-height: 44px;
-		padding: 0 14px;
-		border: 1px solid var(--rule-strong);
-		border-radius: 6px;
-		background: var(--surface);
-		color: var(--ink);
-		font-weight: 700;
-		font-size: 0.88rem;
-		cursor: pointer;
-	}
-
-	:global(.feedback-action:hover) {
-		background: var(--surface-subtle);
-	}
-
-	@media (max-width: 680px) {
-		.summary-strip {
-			grid-template-columns: 1fr;
-		}
-		:global(.ledger-head) {
-			display: none;
-		}
-		:global(.ledger-row) {
-			grid-template-columns: 1fr auto;
-			gap: 6px 12px;
-		}
-		:global(.cell-main) {
-			grid-column: 1 / -1;
-		}
-		:global(.cell-item) {
-			grid-column: 1 / -1;
-		}
-	}
-</style>

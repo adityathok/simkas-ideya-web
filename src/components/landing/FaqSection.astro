@@ -33,40 +33,42 @@ const faqs = [
 ];
 ---
 
-<section id="tanya-jawab" class="section-faq" aria-labelledby="faq-heading">
-	<div class="container faq-layout">
-		<div class="faq-intro">
-			<span class="section-index">04 / Tanya Jawab</span>
-			<h2 id="faq-heading">Hal Operasional yang Sering Ditanyakan Sekolah</h2>
-			<p>
+<section id="tanya-jawab" class="border-t border-base-300 bg-base-100 py-14 lg:py-20" aria-labelledby="faq-heading">
+	<div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12">
+		<div class="lg:sticky lg:top-24 lg:col-span-5">
+			<span class="mb-2 inline-block text-sm font-bold tracking-wide text-secondary">04 / Tanya Jawab</span>
+			<h2 id="faq-heading" class="mb-3 text-3xl font-bold text-base-content sm:text-4xl">
+				Hal Operasional yang Sering Ditanyakan Sekolah
+			</h2>
+			<p class="mb-5 text-base text-base-content/75">
 				Jawaban ringkas seputar pembukuan kas sekolah, migrasi berkas lama, dan pembagian peran staf kantor.
 			</p>
-			<a href="#minta-demo" class="faq-link">Ajukan pertanyaan khusus lewat formulir demo</a>
+			<a href="#minta-demo" class="btn btn-outline min-h-11 border-base-300 font-bold">
+				Ajukan Pertanyaan Lewat Formulir Demo
+			</a>
 		</div>
 
-		<div class="faq-list" data-faq-accordion>
+		<div class="space-y-3 lg:col-span-7" data-faq-accordion>
 			{faqs.map((item, idx) => (
-				<div class="faq-item">
-					<h3>
+				<div class:list={['collapse collapse-plus border border-base-300 bg-base-100', idx === 0 ? 'collapse-open' : 'collapse-close']}>
+					<h3 class="m-0">
 						<button
 							type="button"
-							class="faq-trigger"
+							class="collapse-title flex min-h-14 w-full items-center pr-12 text-left text-base font-bold text-base-content cursor-pointer"
 							id={`faq-btn-${item.id}`}
 							aria-expanded={idx === 0 ? 'true' : 'false'}
 							aria-controls={`faq-panel-${item.id}`}
 						>
-							<span class="faq-q">{item.question}</span>
-							<span class="faq-symbol" aria-hidden="true">{idx === 0 ? '-' : '+'}</span>
+							{item.question}
 						</button>
 					</h3>
 					<div
 						id={`faq-panel-${item.id}`}
 						role="region"
 						aria-labelledby={`faq-btn-${item.id}`}
-						class="faq-panel"
-						hidden={idx !== 0}
+						class="collapse-content"
 					>
-						<p>{item.answer}</p>
+						<p class="pt-1 text-sm leading-relaxed text-base-content/85 sm:text-base">{item.answer}</p>
 					</div>
 				</div>
 			))}
@@ -79,144 +81,18 @@ const faqs = [
 		const container = document.querySelector('[data-faq-accordion]');
 		if (!container) return;
 
-		const triggers = Array.from(container.querySelectorAll('.faq-trigger'));
+		const triggers = Array.from(container.querySelectorAll('.collapse-title'));
 
 		triggers.forEach((btn) => {
 			btn.addEventListener('click', () => {
+				const item = btn.closest('.collapse');
+				if (!item) return;
 				const expanded = btn.getAttribute('aria-expanded') === 'true';
-				const panelId = btn.getAttribute('aria-controls');
-				const panel = panelId ? document.getElementById(panelId) : null;
-				const symbol = btn.querySelector('.faq-symbol');
-
-				if (!panel) return;
-
 				const next = !expanded;
 				btn.setAttribute('aria-expanded', String(next));
-				panel.hidden = !next;
-				if (symbol) symbol.textContent = next ? '-' : '+';
+				item.classList.toggle('collapse-open', next);
+				item.classList.toggle('collapse-close', !next);
 			});
 		});
 	})();
 </script>
-
-<style>
-	.section-faq {
-		padding-block: 84px;
-		border-top: 1px solid var(--rule);
-		background: var(--paper);
-	}
-
-	.faq-layout {
-		display: grid;
-		grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.4fr);
-		gap: 44px;
-		align-items: start;
-	}
-
-	.faq-intro {
-		position: sticky;
-		top: 96px;
-	}
-
-	.section-index {
-		display: inline-block;
-		font-size: 0.85rem;
-		font-weight: 700;
-		color: var(--accent-ochre);
-		margin-bottom: 10px;
-	}
-
-	.faq-intro h2 {
-		font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-		margin-bottom: 12px;
-	}
-
-	.faq-intro p {
-		color: var(--ink-muted);
-		margin: 0 0 18px 0;
-	}
-
-	.faq-link {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		font-weight: 700;
-		font-size: 0.95rem;
-	}
-
-	.faq-list {
-		border-top: 1px solid var(--rule-strong);
-	}
-
-	.faq-item {
-		border-bottom: 1px solid var(--rule-strong);
-	}
-
-	.faq-item h3 {
-		margin: 0;
-		font-size: 1.05rem;
-	}
-
-	.faq-trigger {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		width: 100%;
-		min-height: 60px;
-		padding: 16px 4px;
-		border: none;
-		background: transparent;
-		color: var(--ink);
-		text-align: left;
-		font-size: 1.04rem;
-		font-weight: 700;
-		cursor: pointer;
-	}
-
-	.faq-trigger:hover {
-		color: var(--brand-pine);
-	}
-
-	html[data-theme='dark'] .faq-trigger:hover {
-		color: #6FD1B5;
-	}
-
-	.faq-symbol {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 30px;
-		height: 30px;
-		border: 1px solid var(--rule-strong);
-		border-radius: 4px;
-		font-size: 1.1rem;
-		line-height: 1;
-		flex-shrink: 0;
-		color: var(--ink);
-	}
-
-	.faq-panel {
-		padding: 0 4px 20px;
-	}
-
-	.faq-panel p {
-		margin: 0;
-		color: var(--ink-body);
-		font-size: 0.96rem;
-		line-height: 1.65;
-	}
-
-	@media (max-width: 860px) {
-		.section-faq {
-			padding-block: 56px;
-		}
-		.faq-layout {
-			grid-template-columns: 1fr;
-			gap: 28px;
-		}
-		.faq-intro {
-			position: static;
-		}
-	}
-</style>

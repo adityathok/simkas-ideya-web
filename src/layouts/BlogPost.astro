@@ -13,289 +13,76 @@ const { title, description, category = 'Tata Kelola Sekolah', pubDate, updatedDa
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="corporate">
 	<head>
 		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} image={heroImage} />
 	</head>
 
-	<body>
+	<body class="bg-base-100 text-base-content">
 		<Header />
 
-		<main id="konten-utama" class="article-main">
-			<div class="article-container">
-				<nav class="breadcrumb" aria-label="Navigasi artikel">
-					<a href="/blog" class="back-link">Kembali ke daftar artikel</a>
+		<main id="konten-utama" class="bg-base-200 px-4 py-8 sm:px-6 lg:py-14">
+			<div class="mx-auto max-w-3xl">
+				<nav class="breadcrumbs mb-5 text-sm" aria-label="Navigasi artikel">
+					<ul>
+						<li><a href="/">Beranda</a></li>
+						<li><a href="/blog">Blog</a></li>
+						<li class="text-base-content/75">{category}</li>
+					</ul>
 				</nav>
 
-				<article class="article-card">
-					<header class="article-header">
-						<div class="article-meta">
-							<span class="article-category">{category}</span>
-							<span class="meta-sep" aria-hidden="true">·</span>
-							<span class="article-date">
-								<FormattedDate date={pubDate} />
-							</span>
-							{updatedDate && (
-								<>
-									<span class="meta-sep" aria-hidden="true">·</span>
-									<span class="article-updated">
-										Diperbarui <FormattedDate date={updatedDate} />
-									</span>
-								</>
-							)}
+				<article class="card card-border border-base-300 bg-base-100">
+					<div class="card-body p-6 sm:p-10">
+						<header class="mb-6 border-b border-base-300 pb-6">
+							<div class="mb-3 flex flex-wrap items-center gap-2 text-sm">
+								<span class="badge badge-outline border-base-300 font-bold text-base-content">{category}</span>
+								<span class="text-base-content/50" aria-hidden="true">·</span>
+								<span class="text-base-content/75">
+									<FormattedDate date={pubDate} />
+								</span>
+								{updatedDate && (
+									<>
+										<span class="text-base-content/50" aria-hidden="true">·</span>
+										<span class="text-base-content/75">
+											Diperbarui <FormattedDate date={updatedDate} />
+										</span>
+									</>
+								)}
+							</div>
+
+							<h1 class="mb-3 text-2xl font-bold leading-tight text-base-content sm:text-4xl">{title}</h1>
+							<p class="text-base leading-relaxed text-base-content/75">{description}</p>
+						</header>
+
+						{heroImage && (
+							<div class="mb-6">
+								<Image width={960} height={480} src={heroImage} alt={title} class="w-full border border-base-300" />
+							</div>
+						)}
+
+						<div class="article-prose text-base text-base-content/90">
+							<slot />
 						</div>
-
-						<h1>{title}</h1>
-						<p class="article-summary">{description}</p>
-					</header>
-
-					{heroImage && (
-						<div class="hero-image">
-							<Image width={960} height={480} src={heroImage} alt={title} />
-						</div>
-					)}
-
-					<div class="prose">
-						<slot />
 					</div>
 				</article>
 
-				<aside class="post-footer-cta" aria-label="Langkah selanjutnya">
-					<div>
-						<p class="cta-label">SIMKAS Ideya</p>
-						<h2>Butuh sistem yang mendukung alur pembukuan ini di sekolah Anda?</h2>
+				<aside class="mt-6 flex flex-wrap items-center justify-between gap-4 bg-neutral p-6 text-neutral-content" aria-label="Langkah selanjutnya">
+					<div class="max-w-md">
+						<p class="mb-1 text-xs font-bold uppercase tracking-wide text-accent">SIMKAS Ideya</p>
+						<h2 class="text-xl font-bold text-neutral-content">
+							Butuh sistem yang mendukung alur pembukuan ini di sekolah Anda?
+						</h2>
 					</div>
-					<div class="cta-links">
-						<a href="/#minta-demo" class="btn-demo">Ajukan Demo Sekolah</a>
-						<a href="/blog" class="btn-all">Lihat Artikel Lain</a>
+					<div class="flex flex-wrap gap-2.5">
+						<a href="/#minta-demo" class="btn btn-primary min-h-11 font-bold">Ajukan Demo Sekolah</a>
+						<a href="/blog" class="btn btn-outline min-h-11 border-neutral-content/35 text-neutral-content font-bold">
+							Lihat Artikel Lain
+						</a>
 					</div>
 				</aside>
 			</div>
 		</main>
 
 		<Footer />
-
-		<style>
-			.article-main {
-				width: 100%;
-				max-width: none;
-				margin: 0;
-				padding: 32px 24px 72px;
-				background: var(--paper);
-			}
-
-			.article-container {
-				max-width: 780px;
-				margin-inline: auto;
-			}
-
-			.breadcrumb {
-				margin-bottom: 18px;
-			}
-
-			.back-link {
-				display: inline-flex;
-				align-items: center;
-				min-height: 44px;
-				font-weight: 700;
-				font-size: 0.94rem;
-				text-decoration: none;
-			}
-
-			.back-link:hover {
-				text-decoration: underline;
-			}
-
-			.article-card {
-				background: var(--surface);
-				border: 1px solid var(--rule-strong);
-				border-radius: 10px;
-				padding: 36px 40px;
-			}
-
-			.article-header {
-				padding-bottom: 24px;
-				margin-bottom: 26px;
-				border-bottom: 1px solid var(--rule);
-			}
-
-			.article-meta {
-				display: flex;
-				align-items: center;
-				flex-wrap: wrap;
-				gap: 8px;
-				margin-bottom: 12px;
-				font-size: 0.88rem;
-			}
-
-			.article-category {
-				font-weight: 700;
-				color: var(--accent-ochre);
-			}
-
-			.meta-sep,
-			.article-date,
-			.article-updated {
-				color: var(--ink-muted);
-			}
-
-			.article-header h1 {
-				font-size: clamp(1.75rem, 3.2vw, 2.45rem);
-				line-height: 1.18;
-				margin-bottom: 14px;
-			}
-
-			.article-summary {
-				margin: 0;
-				font-size: 1.05rem;
-				color: var(--ink-muted);
-				line-height: 1.6;
-			}
-
-			.hero-image {
-				margin-bottom: 26px;
-			}
-
-			.hero-image img {
-				display: block;
-				width: 100%;
-				border-radius: 8px;
-				border: 1px solid var(--rule);
-			}
-
-			.prose :global(h2) {
-				font-family: var(--font-display);
-				font-size: 1.5rem;
-				margin-top: 2rem;
-				margin-bottom: 0.75rem;
-			}
-
-			.prose :global(h3) {
-				font-size: 1.18rem;
-				margin-top: 1.5rem;
-				margin-bottom: 0.5rem;
-			}
-
-			.prose :global(p) {
-				margin: 0 0 1.2rem 0;
-				color: var(--ink-body);
-			}
-
-			.prose :global(ul),
-			.prose :global(ol) {
-				margin: 0 0 1.25rem 0;
-				padding-left: 1.35rem;
-				display: grid;
-				gap: 0.5rem;
-			}
-
-			.prose :global(table) {
-				margin: 1.5rem 0;
-				border: 1px solid var(--rule-strong);
-				border-radius: 6px;
-				overflow: hidden;
-				font-size: 0.94rem;
-			}
-
-			.prose :global(th) {
-				background: var(--paper-alt);
-				color: var(--ink);
-				text-align: left;
-				padding: 10px 14px;
-				border-bottom: 1px solid var(--rule-strong);
-			}
-
-			.prose :global(td) {
-				padding: 10px 14px;
-				border-bottom: 1px solid var(--rule);
-				color: var(--ink-body);
-			}
-
-			.prose :global(tr:last-child td) {
-				border-bottom: none;
-			}
-
-			.post-footer-cta {
-				margin-top: 28px;
-				padding: 24px 28px;
-				border-radius: 8px;
-				background: var(--brand-navy);
-				color: var(--brand-navy-ink);
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 20px;
-				flex-wrap: wrap;
-			}
-
-			.cta-label {
-				margin: 0 0 4px 0;
-				font-size: 0.82rem;
-				font-weight: 700;
-				color: var(--accent-ochre-on-dark);
-			}
-
-			.post-footer-cta h2 {
-				color: var(--brand-navy-ink);
-				font-size: 1.25rem;
-				margin: 0;
-				max-width: 40ch;
-			}
-
-			.cta-links {
-				display: flex;
-				gap: 10px;
-				flex-wrap: wrap;
-			}
-
-			.btn-demo,
-			.btn-all {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				min-height: 44px;
-				padding: 0 16px;
-				border-radius: 6px;
-				font-weight: 700;
-				font-size: 0.9rem;
-				text-decoration: none;
-			}
-
-			.btn-demo {
-				background: var(--brand-pine);
-				color: var(--brand-pine-ink);
-			}
-
-			.btn-demo:hover {
-				background: var(--brand-pine-hover);
-				color: var(--brand-pine-ink);
-			}
-
-			.btn-all {
-				border: 1px solid rgba(255, 255, 255, 0.28);
-				color: var(--brand-navy-ink);
-			}
-
-			.btn-all:hover {
-				background: rgba(255, 255, 255, 0.1);
-				color: var(--brand-navy-ink);
-			}
-
-			@media (max-width: 680px) {
-				.article-main {
-					padding: 20px 18px 56px;
-				}
-				.article-card {
-					padding: 24px 20px;
-				}
-				.prose :global(table) {
-					display: block;
-					overflow-x: auto;
-				}
-				.post-footer-cta {
-					padding: 20px;
-				}
-			}
-		</style>
 	</body>
 </html>
