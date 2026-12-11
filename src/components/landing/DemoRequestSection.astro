@@ -1,125 +1,132 @@
 ---
-// Functional demo request section styled with daisyUI 5 form & alert components.
+// Functional demo request section — the single inverted (soot) surface on the page.
 ---
 
-<section id="minta-demo" class="border-t border-base-300 bg-neutral py-14 text-neutral-content lg:py-20" aria-labelledby="demo-heading">
-	<div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12">
+<section id="minta-demo" class="bg-soot py-20 text-neutral-content lg:py-24" aria-labelledby="demo-heading">
+	<div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-6 lg:grid-cols-12 lg:gap-12">
 		<div class="lg:col-span-6">
-			<span class="mb-2 inline-block text-sm font-bold tracking-wide text-accent">05 / Jadwalkan Sesi Demo</span>
-			<h2 id="demo-heading" class="mb-4 text-3xl font-bold text-neutral-content sm:text-4xl">
-				Lihat Alur SIMKAS Ideya Menggunakan Struktur Data Sekolah Anda
+			<span class="mb-3 inline-block text-xs font-medium uppercase tracking-[0.08em] text-sky-wash/80">05 / Jadwalkan Sesi Demo</span>
+			<h2 id="demo-heading" class="mb-4 text-[2rem] leading-[1.25] tracking-[-0.025em] text-neutral-content">
+				Lihat alur SIMKAS Ideya menggunakan struktur data sekolah Anda
 			</h2>
-			<p class="mb-7 text-base leading-relaxed text-neutral-content/80">
+			<p class="mb-7 max-w-lg text-[15px] leading-relaxed text-neutral-content/70">
 				Sampaikan jenjang dan kebutuhan pencatatan sekolah Anda. Tim kami akan menyiapkan sesi pengenalan sistem sesuai alur bendahara dan tata usaha di satuan pendidikan Anda.
 			</p>
 
-			<div class="border border-neutral-content/20 bg-neutral-content/5 p-5 sm:p-6">
-				<h3 class="mb-3 text-base font-bold text-neutral-content">Yang Dibahas Saat Sesi Demo</h3>
-				<ul class="list-disc space-y-2 pl-5 text-sm text-neutral-content/80">
-					<li>Pemetaan komponen biaya siswa (SPP, daftar ulang, uang kegiatan, atau beasiswa).</li>
-					<li>Pemisahan pos buku kas umum untuk dana sekolah, komite, dan BOS.</li>
-					<li>Format impor data siswa lama dan penomoran surat tata usaha.</li>
+			<div class="rounded-[10px] border border-neutral-content/15 bg-neutral-content/5 p-5 sm:p-6">
+				<h3 class="mb-3 text-sm font-medium text-neutral-content">Yang Dibahas Saat Sesi Demo</h3>
+				<ul class="flex flex-col gap-2.5 text-[13px] leading-relaxed text-neutral-content/70">
+					<li class="flex items-start gap-2.5">
+						<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+						Pemetaan komponen biaya siswa (SPP, daftar ulang, uang kegiatan, atau beasiswa).
+					</li>
+					<li class="flex items-start gap-2.5">
+						<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+						Pemisahan pos buku kas umum untuk dana sekolah, komite, dan BOS.
+					</li>
+					<li class="flex items-start gap-2.5">
+						<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+						Format impor data siswa lama dan penomoran surat tata usaha.
+					</li>
 				</ul>
 			</div>
 		</div>
 
-		<div class="card card-border border-base-300 bg-base-100 text-base-content lg:col-span-6">
-			<div class="card-body p-6 sm:p-7">
-				<form id="demo-request-form" class="space-y-4" novalidate>
-					<div class="alert alert-error text-sm font-bold" id="demo-form-alert" role="alert" hidden></div>
+		<div class="rounded-[10px] border border-stone-line bg-white p-6 text-ink shadow-card sm:p-8 lg:col-span-6">
+			<form id="demo-request-form" class="flex flex-col gap-4" novalidate>
+				<div class="rounded-md border border-stone-line bg-canvas px-3 py-2 text-[13px] font-medium text-ink" id="demo-form-alert" role="alert" hidden></div>
 
-					<div class="fieldset">
-						<label class="fieldset-legend text-sm font-bold" for="school-name">
-							Nama Sekolah atau Yayasan <span class="text-error">*</span>
-						</label>
-						<input
-							type="text"
-							id="school-name"
-							name="schoolName"
-							class="input input-bordered min-h-11 w-full"
-							placeholder="Contoh: SMP Harapan Nusantara"
-							required
-						/>
-						<p class="text-xs font-bold text-error" id="err-school-name" hidden></p>
-					</div>
-
-					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-						<div class="fieldset">
-							<label class="fieldset-legend text-sm font-bold" for="school-level">Jenjang Pendidikan</label>
-							<select id="school-level" name="schoolLevel" class="select select-bordered min-h-11 w-full">
-								<option value="SD / MI">SD / MI</option>
-								<option value="SMP / MTs" selected>SMP / MTs</option>
-								<option value="SMA / SMK / MA">SMA / SMK / MA</option>
-								<option value="Yayasan / Multi-unit">Yayasan / Multi-unit</option>
-							</select>
-						</div>
-
-						<div class="fieldset">
-							<label class="fieldset-legend text-sm font-bold" for="applicant-role">Peran Anda</label>
-							<select id="applicant-role" name="applicantRole" class="select select-bordered min-h-11 w-full">
-								<option value="Bendahara Sekolah">Bendahara Sekolah</option>
-								<option value="Kepala Sekolah">Kepala Sekolah</option>
-								<option value="Operator Tata Usaha">Operator Tata Usaha</option>
-								<option value="Pengurus Yayasan">Pengurus Yayasan</option>
-							</select>
-						</div>
-					</div>
-
-					<div class="fieldset">
-						<label class="fieldset-legend text-sm font-bold" for="contact-info">
-							Kontak WhatsApp atau Email <span class="text-error">*</span>
-						</label>
-						<input
-							type="text"
-							id="contact-info"
-							name="contactInfo"
-							class="input input-bordered min-h-11 w-full"
-							placeholder="Contoh: 0812-xxxx-xxxx atau nama@sekolah.sch.id"
-							required
-						/>
-						<p class="text-xs font-bold text-error" id="err-contact-info" hidden></p>
-					</div>
-
-					<fieldset class="fieldset">
-						<legend class="fieldset-legend text-sm font-bold">Fokus Kebutuhan Utama</legend>
-						<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-							<label class="flex min-h-11 cursor-pointer items-center gap-2.5 border border-base-300 bg-base-200 px-3 py-2 text-sm text-base-content">
-								<input type="checkbox" name="needs" value="Pembayaran SPP & Tunggakan" class="checkbox checkbox-primary checkbox-sm" checked />
-								<span>Pembayaran SPP &amp; Tunggakan</span>
-							</label>
-							<label class="flex min-h-11 cursor-pointer items-center gap-2.5 border border-base-300 bg-base-200 px-3 py-2 text-sm text-base-content">
-								<input type="checkbox" name="needs" value="Buku Kas Umum & Pengeluaran" class="checkbox checkbox-primary checkbox-sm" />
-								<span>Buku Kas Umum &amp; Pengeluaran</span>
-							</label>
-							<label class="flex min-h-11 cursor-pointer items-center gap-2.5 border border-base-300 bg-base-200 px-3 py-2 text-sm text-base-content">
-								<input type="checkbox" name="needs" value="Data Induk Siswa & Surat TU" class="checkbox checkbox-primary checkbox-sm" />
-								<span>Data Induk Siswa &amp; Surat TU</span>
-							</label>
-							<label class="flex min-h-11 cursor-pointer items-center gap-2.5 border border-base-300 bg-base-200 px-3 py-2 text-sm text-base-content">
-								<input type="checkbox" name="needs" value="Pemantauan Multi-unit Yayasan" class="checkbox checkbox-primary checkbox-sm" />
-								<span>Pemantauan Multi-unit Yayasan</span>
-							</label>
-						</div>
-					</fieldset>
-
-					<button type="submit" class="btn btn-primary btn-block min-h-12 font-bold" id="demo-submit-btn">
-						Kirim Permintaan Demo
-					</button>
-				</form>
-
-				<div id="demo-success-panel" class="space-y-4" hidden aria-live="polite">
-					<span class="badge badge-success font-bold">Ringkasan Siap Dikirim</span>
-					<h3 class="font-display text-2xl font-bold text-base-content">Permintaan Demo Telah Disiapkan</h3>
-					<p class="text-sm text-base-content/75">
-						Pratinjau ini mencatat ringkasan formulir secara lokal (belum terhubung ke server pengiriman). Anda dapat menyalin ringkasan di bawah ini untuk dikirimkan kepada tim pengelola.
-					</p>
-					<pre class="overflow-x-auto border border-base-300 bg-base-200 p-4 font-mono text-xs leading-relaxed text-base-content" id="demo-summary-text"></pre>
-					<div class="flex flex-wrap gap-2.5">
-						<button type="button" class="btn btn-primary min-h-11 font-bold" id="copy-summary-btn">Salin Ringkasan</button>
-						<button type="button" class="btn btn-outline min-h-11 border-base-300 font-bold" id="reset-demo-btn">Buat Permintaan Baru</button>
-					</div>
-					<p class="min-h-5 text-xs font-bold text-success" id="copy-status" role="status"></p>
+				<div>
+					<label class="mb-1.5 block text-[13px] font-medium text-ink" for="school-name">
+						Nama Sekolah atau Yayasan <span class="text-primary">*</span>
+					</label>
+					<input
+						type="text"
+						id="school-name"
+						name="schoolName"
+						class="input h-10 min-h-10 w-full border-stone-muted bg-white px-3 text-sm text-ink placeholder:text-ash"
+						placeholder="Contoh: SMP Harapan Nusantara"
+						required
+					/>
+					<p class="mt-1 text-[11px] font-medium text-ink" id="err-school-name" hidden></p>
 				</div>
+
+				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<div>
+						<label class="mb-1.5 block text-[13px] font-medium text-ink" for="school-level">Jenjang Pendidikan</label>
+						<select id="school-level" name="schoolLevel" class="select h-10 min-h-10 w-full border-stone-muted bg-white text-sm text-ink">
+							<option value="SD / MI">SD / MI</option>
+							<option value="SMP / MTs" selected>SMP / MTs</option>
+							<option value="SMA / SMK / MA">SMA / SMK / MA</option>
+							<option value="Yayasan / Multi-unit">Yayasan / Multi-unit</option>
+						</select>
+					</div>
+
+					<div>
+						<label class="mb-1.5 block text-[13px] font-medium text-ink" for="applicant-role">Peran Anda</label>
+						<select id="applicant-role" name="applicantRole" class="select h-10 min-h-10 w-full border-stone-muted bg-white text-sm text-ink">
+							<option value="Bendahara Sekolah">Bendahara Sekolah</option>
+							<option value="Kepala Sekolah">Kepala Sekolah</option>
+							<option value="Operator Tata Usaha">Operator Tata Usaha</option>
+							<option value="Pengurus Yayasan">Pengurus Yayasan</option>
+						</select>
+					</div>
+				</div>
+
+				<div>
+					<label class="mb-1.5 block text-[13px] font-medium text-ink" for="contact-info">
+						Kontak WhatsApp atau Email <span class="text-primary">*</span>
+					</label>
+					<input
+						type="text"
+						id="contact-info"
+						name="contactInfo"
+						class="input h-10 min-h-10 w-full border-stone-muted bg-white px-3 text-sm text-ink placeholder:text-ash"
+						placeholder="Contoh: 0812-xxxx-xxxx atau nama@sekolah.sch.id"
+						required
+					/>
+					<p class="mt-1 text-[11px] font-medium text-ink" id="err-contact-info" hidden></p>
+				</div>
+
+				<fieldset>
+					<legend class="mb-2 text-[13px] font-medium text-ink">Fokus Kebutuhan Utama</legend>
+					<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+						<label class="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border border-stone-line bg-canvas px-3 py-2 text-[13px] text-ink">
+							<input type="checkbox" name="needs" value="Pembayaran SPP & Tunggakan" class="checkbox checkbox-primary checkbox-sm" checked />
+							<span>Pembayaran SPP &amp; Tunggakan</span>
+						</label>
+						<label class="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border border-stone-line bg-canvas px-3 py-2 text-[13px] text-ink">
+							<input type="checkbox" name="needs" value="Buku Kas Umum & Pengeluaran" class="checkbox checkbox-primary checkbox-sm" />
+							<span>Buku Kas Umum &amp; Pengeluaran</span>
+						</label>
+						<label class="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border border-stone-line bg-canvas px-3 py-2 text-[13px] text-ink">
+							<input type="checkbox" name="needs" value="Data Induk Siswa & Surat TU" class="checkbox checkbox-primary checkbox-sm" />
+							<span>Data Induk Siswa &amp; Surat TU</span>
+						</label>
+						<label class="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border border-stone-line bg-canvas px-3 py-2 text-[13px] text-ink">
+							<input type="checkbox" name="needs" value="Pemantauan Multi-unit Yayasan" class="checkbox checkbox-primary checkbox-sm" />
+							<span>Pemantauan Multi-unit Yayasan</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<button type="submit" class="btn btn-primary mt-1 h-10 min-h-10 w-full text-sm" id="demo-submit-btn">
+					Kirim Permintaan Demo
+				</button>
+			</form>
+
+			<div id="demo-success-panel" class="flex flex-col gap-4" hidden aria-live="polite">
+				<span class="badge badge-outline h-auto w-fit rounded-full border-stone-line px-2.5 py-1 text-[11px] font-normal text-warm">Ringkasan Siap Dikirim</span>
+				<h3 class="text-2xl leading-[1.22] tracking-[-0.017em] text-ink">Permintaan demo telah disiapkan</h3>
+				<p class="text-[13px] leading-relaxed text-warm">
+					Pratinjau ini mencatat ringkasan formulir secara lokal (belum terhubung ke server pengiriman). Anda dapat menyalin ringkasan di bawah ini untuk dikirimkan kepada tim pengelola.
+				</p>
+				<pre class="overflow-x-auto rounded-[10px] border border-stone-line bg-canvas p-4 font-mono text-[11px] leading-relaxed text-warm" id="demo-summary-text"></pre>
+				<div class="flex flex-wrap gap-2.5">
+					<button type="button" class="btn btn-primary h-9 min-h-9 px-4 text-[13px]" id="copy-summary-btn">Salin Ringkasan</button>
+					<button type="button" class="btn btn-outline h-9 min-h-9 border-stone-line px-4 text-[13px] text-ink" id="reset-demo-btn">Buat Permintaan Baru</button>
+				</div>
+				<p class="min-h-5 text-[11px] font-medium text-warm" id="copy-status" role="status"></p>
 			</div>
 		</div>
 	</div>
@@ -148,12 +155,12 @@
 			if (!input || !errEl) return;
 			if (message) {
 				input.setAttribute('aria-invalid', 'true');
-				input.classList.add('input-error');
+				input.classList.add('border-ink');
 				errEl.textContent = message;
 				errEl.hidden = false;
 			} else {
 				input.removeAttribute('aria-invalid');
-				input.classList.remove('input-error');
+				input.classList.remove('border-ink');
 				errEl.textContent = '';
 				errEl.hidden = true;
 			}

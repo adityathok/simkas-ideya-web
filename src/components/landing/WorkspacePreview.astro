@@ -2,81 +2,83 @@
 // Interactive simulation of SIMKAS Ideya workspace styled with daisyUI 5 + Tailwind CSS.
 ---
 
-<div class="card card-border border-base-300 bg-base-100 text-base-content" id="simulasi" aria-labelledby="simulasi-title">
-	<div class="flex flex-wrap items-center justify-between gap-3 bg-neutral px-4 py-3 text-neutral-content">
+<div id="simulasi" class="overflow-hidden rounded-[10px] border border-stone-line bg-white" aria-labelledby="simulasi-title">
+	<div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-line px-5 py-3.5">
 		<div class="flex items-center gap-2.5">
-			<span class="inline-block h-2.5 w-2.5 bg-primary" aria-hidden="true"></span>
-			<span id="simulasi-title" class="text-sm font-bold tracking-wide">SIMKAS Ideya · Ruang Kerja Web</span>
+			<span class="inline-block h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+			<span id="simulasi-title" class="text-[13px] font-medium tracking-[0.004em] text-ink">SIMKAS Ideya · Ruang Kerja Web</span>
 		</div>
-		<span class="badge badge-sm border-neutral-content/35 bg-neutral text-neutral-content font-bold">
-			Simulasi (Data Contoh)
+		<span class="badge badge-outline h-auto rounded-full border-stone-line px-2.5 py-1 text-[11px] font-normal text-warm">
+			Simulasi · Data Contoh
 		</span>
 	</div>
 
-	<div class="border-b border-base-300 bg-base-200 px-4 pt-3">
-		<div class="tabs tabs-border flex-wrap" role="tablist" aria-label="Pilih modul simulasi">
-			<button
-				type="button"
-				role="tab"
-				id="tab-spp"
-				aria-selected="true"
-				aria-controls="panel-simulasi"
-				data-sim-tab="spp"
-				class="tab tab-active min-h-11 font-bold"
-			>
-				Pembayaran SPP
-			</button>
-			<button
-				type="button"
-				role="tab"
-				id="tab-bku"
-				aria-selected="false"
-				aria-controls="panel-simulasi"
-				data-sim-tab="bku"
-				class="tab min-h-11 font-bold"
-				tabindex="-1"
-			>
-				Buku Kas Umum
-			</button>
-			<button
-				type="button"
-				role="tab"
-				id="tab-siswa"
-				aria-selected="false"
-				aria-controls="panel-simulasi"
-				data-sim-tab="siswa"
-				class="tab min-h-11 font-bold"
-				tabindex="-1"
-			>
-				Administrasi Siswa
-			</button>
-		</div>
+	<div class="border-b border-stone-line px-5 py-3">
+		<div class="flex flex-wrap items-center justify-between gap-3">
+			<div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Pilih modul simulasi">
+				<button
+					type="button"
+					role="tab"
+					id="tab-spp"
+					aria-selected="true"
+					aria-controls="panel-simulasi"
+					data-sim-tab="spp"
+					class="h-8 rounded-full border border-soot bg-soot px-3.5 text-[13px] font-medium text-neutral-content transition-colors"
+				>
+					Pembayaran SPP
+				</button>
+				<button
+					type="button"
+					role="tab"
+					id="tab-bku"
+					aria-selected="false"
+					aria-controls="panel-simulasi"
+					data-sim-tab="bku"
+					class="h-8 rounded-full border border-stone-line bg-white px-3.5 text-[13px] font-normal text-ink transition-colors hover:bg-canvas"
+					tabindex="-1"
+				>
+					Buku Kas Umum
+				</button>
+				<button
+					type="button"
+					role="tab"
+					id="tab-siswa"
+					aria-selected="false"
+					aria-controls="panel-simulasi"
+					data-sim-tab="siswa"
+					class="h-8 rounded-full border border-stone-line bg-white px-3.5 text-[13px] font-normal text-ink transition-colors hover:bg-canvas"
+					tabindex="-1"
+				>
+					Administrasi Siswa
+				</button>
+			</div>
 
-		<div class="flex flex-wrap items-center justify-between gap-3 py-3">
-			<label class="min-w-0 flex-1 basis-52">
-				<span class="sr-only">Cari data simulasi</span>
-				<input
-					type="search"
-					id="sim-search"
-					class="input input-bordered min-h-11 w-full bg-base-100 text-sm"
-					placeholder="Cari nama, kode, atau uraian..."
-					autocomplete="off"
-				/>
-			</label>
+			<div class="flex flex-wrap items-center gap-2">
+				<label class="min-w-0 basis-48">
+					<span class="sr-only">Cari data simulasi</span>
+					<input
+						type="search"
+						id="sim-search"
+						class="input h-8 min-h-8 w-full border-stone-muted bg-white px-3 text-[13px] text-ink placeholder:text-ash"
+						placeholder="Cari nama, kode, atau uraian..."
+						autocomplete="off"
+					/>
+				</label>
 
-			<div class="join" role="group" aria-label="Simulasi kondisi tampilan data">
-				<button type="button" class="btn btn-sm btn-neutral join-item min-h-11 px-3 text-xs font-bold" data-sim-state="ready" aria-pressed="true">
-					Terisi
-				</button>
-				<button type="button" class="btn btn-sm btn-outline join-item min-h-11 border-base-300 bg-base-100 px-3 text-xs font-bold" data-sim-state="empty" aria-pressed="false">
-					Kosong
-				</button>
-				<button type="button" class="btn btn-sm btn-outline join-item min-h-11 border-base-300 bg-base-100 px-3 text-xs font-bold" data-sim-state="loading" aria-pressed="false">
-					Memuat
-				</button>
-				<button type="button" class="btn btn-sm btn-outline join-item min-h-11 border-base-300 bg-base-100 px-3 text-xs font-bold" data-sim-state="error" aria-pressed="false">
-					Gagal
-				</button>
+				<div class="flex gap-1" role="group" aria-label="Simulasi kondisi tampilan data">
+					<button type="button" class="h-8 rounded-full border border-soot bg-soot px-3 text-[11px] font-medium text-neutral-content transition-colors" data-sim-state="ready" aria-pressed="true">
+						Terisi
+					</button>
+					<button type="button" class="h-8 rounded-full border border-stone-line bg-white px-3 text-[11px] font-normal text-warm transition-colors hover:bg-canvas" data-sim-state="empty" aria-pressed="false">
+						Kosong
+					</button>
+					<button type="button" class="h-8 rounded-full border border-stone-line bg-white px-3 text-[11px] font-normal text-warm transition-colors hover:bg-canvas" data-sim-state="loading" aria-pressed="false">
+						Memuat
+					</button>
+					<button type="button" class="h-8 rounded-full border border-stone-line bg-white px-3 text-[11px] font-normal text-warm transition-colors hover:bg-canvas" data-sim-state="error" aria-pressed="false">
+						Gagal
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -85,7 +87,7 @@
 		id="panel-simulasi"
 		role="tabpanel"
 		aria-labelledby="tab-spp"
-		class="card-body gap-4 p-4 sm:p-5"
+		class="flex flex-col gap-4 p-5"
 		tabindex="0"
 	>
 		<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3" data-sim-summary></div>
@@ -110,7 +112,7 @@
 						item: 'SPP Oktober',
 						amount: 'Rp 350.000',
 						status: 'Lunas',
-						badge: 'badge-success',
+						tone: 'positive',
 					},
 					{
 						primary: 'Siti Nurhaliza',
@@ -118,7 +120,7 @@
 						item: 'SPP Oktober + Praktikum',
 						amount: 'Rp 425.000',
 						status: 'Cicilan 1',
-						badge: 'badge-warning',
+						tone: 'pending',
 					},
 					{
 						primary: 'Bagas Pratama',
@@ -126,7 +128,7 @@
 						item: 'SPP September - Oktober',
 						amount: 'Rp 700.000',
 						status: 'Menunggu',
-						badge: 'badge-error',
+						tone: 'neutral',
 					},
 				],
 			},
@@ -144,7 +146,7 @@
 						item: 'Setoran loket pembayaran kelas VII',
 						amount: '+ Rp 4.550.000',
 						status: 'Masuk',
-						badge: 'badge-success',
+						tone: 'positive',
 					},
 					{
 						primary: '03 Okt · KK-042',
@@ -152,7 +154,7 @@
 						item: 'Pengadaan kertas & ATK ujian tengah semester',
 						amount: '- Rp 1.280.000',
 						status: 'Keluar',
-						badge: 'badge-warning',
+						tone: 'neutral',
 					},
 					{
 						primary: '02 Okt · KK-041',
@@ -160,7 +162,7 @@
 						item: 'Pembayaran tagihan listrik & internet sekolah',
 						amount: '- Rp 1.650.000',
 						status: 'Keluar',
-						badge: 'badge-warning',
+						tone: 'neutral',
 					},
 				],
 			},
@@ -178,7 +180,7 @@
 						item: 'KK, Akta, Kartu Pelajar',
 						amount: 'Lengkap',
 						status: 'Aktif',
-						badge: 'badge-success',
+						tone: 'positive',
 					},
 					{
 						primary: 'Rizky Ramadhan',
@@ -186,7 +188,7 @@
 						item: 'Surat Pindah Masuk (No. 018/TU)',
 						amount: 'Verifikasi TU',
 						status: 'Mutasi Masuk',
-						badge: 'badge-warning',
+						tone: 'pending',
 					},
 					{
 						primary: 'Nadia Permata',
@@ -194,7 +196,7 @@
 						item: 'Surat Keterangan Aktif Sekolah',
 						amount: 'Siap Cetak',
 						status: 'Arsip',
-						badge: 'badge-info',
+						tone: 'neutral',
 					},
 				],
 			},
@@ -217,6 +219,18 @@
 		const escapeHtml = (str) =>
 			str.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
+		const toneChip = (tone) => {
+			if (tone === 'positive') return 'border-primary/40 bg-primary/10 text-cyan-edge';
+			if (tone === 'pending') return 'border-stone-muted bg-canvas text-warm';
+			return 'border-stone-line bg-white text-warm';
+		};
+
+		const toneDot = (tone) => {
+			if (tone === 'positive') return 'bg-primary';
+			if (tone === 'pending') return 'bg-ash';
+			return 'bg-stone-muted';
+		};
+
 		const render = () => {
 			const data = DATASETS[activeTab];
 			if (!data || !summaryEl || !viewportEl || !panel) return;
@@ -226,9 +240,9 @@
 			summaryEl.innerHTML = data.summary
 				.map(
 					(item) => `
-					<div class="border border-base-300 bg-base-200 px-3 py-2.5">
-						<span class="block text-xs text-base-content/70">${escapeHtml(item.label)}</span>
-						<strong class="block text-sm text-base-content">${escapeHtml(item.value)}</strong>
+					<div class="rounded-[10px] border border-stone-line bg-canvas px-3.5 py-2.5">
+						<span class="block text-[11px] leading-[1.33] tracking-[0.02em] text-ash">${escapeHtml(item.label)}</span>
+						<strong class="mt-0.5 block text-[13px] font-medium text-ink">${escapeHtml(item.value)}</strong>
 					</div>
 				`
 				)
@@ -236,11 +250,11 @@
 
 			if (activeState === 'loading') {
 				viewportEl.innerHTML = `
-					<div class="flex items-center gap-4 border border-base-300 bg-base-200 p-5" role="status">
-						<span class="loading loading-spinner loading-md text-primary shrink-0" aria-hidden="true"></span>
+					<div class="flex items-center gap-4 rounded-[10px] border border-stone-line bg-canvas p-5" role="status">
+						<span class="loading loading-spinner loading-sm shrink-0 text-primary" aria-hidden="true"></span>
 						<div>
-							<p class="font-bold text-base-content">Memuat catatan pembukuan...</p>
-							<p class="text-sm text-base-content/75">Menampilkan indikator proses saat data periode sedang diambil dari server sekolah.</p>
+							<p class="text-[13px] font-medium text-ink">Memuat catatan pembukuan...</p>
+							<p class="text-[13px] text-warm">Menampilkan indikator proses saat data periode sedang diambil dari server sekolah.</p>
 						</div>
 					</div>
 				`;
@@ -249,12 +263,17 @@
 
 			if (activeState === 'error') {
 				viewportEl.innerHTML = `
-					<div class="alert alert-error flex-wrap justify-between" role="alert">
-						<div>
-							<p class="font-bold">Koneksi ke basis data terputus</p>
-							<p class="text-sm">Data tidak hilang. Periksa jaringan lokal sekolah lalu muat ulang tampilan.</p>
+					<div class="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-stone-line bg-white p-5" role="alert">
+						<div class="flex items-start gap-3">
+							<span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-canvas text-ink" aria-hidden="true">
+								<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3.5v.5M12 3.5 21 20H3L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+							</span>
+							<div>
+								<p class="text-[13px] font-medium text-ink">Koneksi ke basis data terputus</p>
+								<p class="text-[13px] text-warm">Data tidak hilang. Periksa jaringan lokal sekolah lalu muat ulang tampilan.</p>
+							</div>
 						</div>
-						<button type="button" class="btn btn-sm min-h-11 bg-base-100 text-base-content border-base-300 font-bold" data-sim-retry>
+						<button type="button" class="btn btn-outline h-8 min-h-8 border-stone-line px-3 text-[11px] text-ink" data-sim-retry>
 							Muat Ulang Data
 						</button>
 					</div>
@@ -278,16 +297,16 @@
 			if (filteredRows.length === 0) {
 				const isFiltered = activeState === 'ready' && query.length > 0;
 				viewportEl.innerHTML = `
-					<div class="flex flex-wrap items-center justify-between gap-4 border border-dashed border-base-300 bg-base-200 p-5">
+					<div class="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-dashed border-stone-muted bg-canvas p-5">
 						<div>
-							<p class="font-bold text-base-content">${isFiltered ? 'Tidak ada catatan yang cocok' : 'Belum ada transaksi pada periode ini'}</p>
-							<p class="text-sm text-base-content/75">${
+							<p class="text-[13px] font-medium text-ink">${isFiltered ? 'Tidak ada catatan yang cocok' : 'Belum ada transaksi pada periode ini'}</p>
+							<p class="text-[13px] text-warm">${
 								isFiltered
 									? `Pencarian "${escapeHtml(searchQuery)}" tidak ditemukan pada daftar contoh.`
 									: 'Saat tahun ajaran baru dimulai, daftar transaksi akan muncul di sini setelah pencatatan pertama.'
 							}</p>
 						</div>
-						<button type="button" class="btn btn-outline min-h-11 border-base-300 bg-base-100 font-bold" data-sim-reset>
+						<button type="button" class="btn btn-outline h-8 min-h-8 border-stone-line bg-white px-3 text-[11px] text-ink" data-sim-reset>
 							${isFiltered ? 'Hapus Pencarian' : 'Tampilkan Contoh Data'}
 						</button>
 					</div>
@@ -305,26 +324,29 @@
 			}
 
 			viewportEl.innerHTML = `
-				<div class="overflow-x-auto border border-base-300">
-					<table class="table table-zebra w-full" aria-label="Tabel simulasi data contoh">
-						<thead class="bg-base-200 text-base-content">
+				<div class="overflow-x-auto rounded-[10px] border border-stone-line">
+					<table class="w-full text-left" aria-label="Tabel simulasi data contoh">
+						<thead class="bg-canvas">
 							<tr>
-								${data.columns.map((col) => `<th class="text-xs font-bold uppercase tracking-wide">${escapeHtml(col)}</th>`).join('')}
+								${data.columns.map((col) => `<th class="px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.08em] text-ash">${escapeHtml(col)}</th>`).join('')}
 							</tr>
 						</thead>
 						<tbody>
 							${filteredRows
 								.map(
 									(row) => `
-									<tr>
-										<td>
-											<div class="font-bold text-base-content">${escapeHtml(row.primary)}</div>
-											<div class="text-xs text-base-content/70">${escapeHtml(row.secondary)}</div>
+									<tr class="border-t border-stone-line">
+										<td class="px-4 py-3">
+											<div class="text-[13px] font-medium text-ink">${escapeHtml(row.primary)}</div>
+											<div class="text-[11px] text-ash">${escapeHtml(row.secondary)}</div>
 										</td>
-										<td class="text-sm">${escapeHtml(row.item)}</td>
-										<td class="tabular-nums whitespace-nowrap font-bold">${escapeHtml(row.amount)}</td>
-										<td>
-											<span class="badge ${row.badge} badge-sm font-bold whitespace-nowrap">${escapeHtml(row.status)}</span>
+										<td class="px-4 py-3 text-[13px] text-warm">${escapeHtml(row.item)}</td>
+										<td class="tabular-nums whitespace-nowrap px-4 py-3 text-[13px] font-medium text-ink">${escapeHtml(row.amount)}</td>
+										<td class="px-4 py-3">
+											<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] ${toneChip(row.tone)}">
+												<span class="h-1 w-1 rounded-full ${toneDot(row.tone)}" aria-hidden="true"></span>
+												${escapeHtml(row.status)}
+											</span>
 										</td>
 									</tr>
 								`
@@ -339,7 +361,15 @@
 		const syncTabButtons = () => {
 			tabs.forEach((btn) => {
 				const selected = btn.dataset.simTab === activeTab;
-				btn.classList.toggle('tab-active', selected);
+				btn.classList.toggle('bg-soot', selected);
+				btn.classList.toggle('text-neutral-content', selected);
+				btn.classList.toggle('border-soot', selected);
+				btn.classList.toggle('font-medium', selected);
+				btn.classList.toggle('bg-white', !selected);
+				btn.classList.toggle('text-ink', !selected);
+				btn.classList.toggle('border-stone-line', !selected);
+				btn.classList.toggle('font-normal', !selected);
+				btn.classList.toggle('hover:bg-canvas', !selected);
 				btn.setAttribute('aria-selected', String(selected));
 				btn.tabIndex = selected ? 0 : -1;
 			});
@@ -348,10 +378,15 @@
 		const syncStateButtons = () => {
 			stateBtns.forEach((btn) => {
 				const active = btn.dataset.simState === activeState;
-				btn.classList.toggle('btn-neutral', active);
-				btn.classList.toggle('btn-outline', !active);
-				btn.classList.toggle('border-base-300', !active);
-				btn.classList.toggle('bg-base-100', !active);
+				btn.classList.toggle('bg-soot', active);
+				btn.classList.toggle('text-neutral-content', active);
+				btn.classList.toggle('border-soot', active);
+				btn.classList.toggle('font-medium', active);
+				btn.classList.toggle('bg-white', !active);
+				btn.classList.toggle('text-warm', !active);
+				btn.classList.toggle('border-stone-line', !active);
+				btn.classList.toggle('font-normal', !active);
+				btn.classList.toggle('hover:bg-canvas', !active);
 				btn.setAttribute('aria-pressed', String(active));
 			});
 		};

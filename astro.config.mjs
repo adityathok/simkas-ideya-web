@@ -14,26 +14,24 @@ export default defineConfig({
 	},
 	fonts: [
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			// Body, nav, and UI typeface (DESIGN.md — Inter).
+			provider: fontProviders.google(),
+			name: 'Inter',
+			cssVariable: '--font-inter',
+			weights: [400, 500, 600],
+			styles: ['normal'],
+			subsets: ['latin'],
 			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
+		},
+		{
+			// Display typeface, substitute for Roobert (DESIGN.md — Inter Tight).
+			provider: fontProviders.google(),
+			name: 'Inter Tight',
+			cssVariable: '--font-inter-tight',
+			weights: [400, 500],
+			styles: ['normal'],
+			subsets: ['latin'],
+			fallbacks: ['sans-serif'],
 		},
 	],
 });

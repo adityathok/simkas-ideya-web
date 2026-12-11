@@ -17,35 +17,33 @@ const blogDescription =
 ---
 
 <!doctype html>
-<html lang="id" data-theme="corporate">
+<html lang="id" data-theme="simkas">
 	<head>
 		<BaseHead title={blogTitle} description={blogDescription} />
 	</head>
-	<body class="bg-base-100 text-base-content">
+	<body>
 		<Header />
 
 		<main id="konten-utama">
-			<section class="border-b border-base-300 bg-base-100 py-12" aria-labelledby="blog-heading">
-				<div class="mx-auto max-w-6xl px-4 sm:px-6">
-					<p class="mb-3 border-l-3 border-primary pl-3 text-sm font-bold text-secondary">
-						Catatan &amp; Panduan Operasional
-					</p>
-					<h1 id="blog-heading" class="mb-4 max-w-3xl text-3xl font-bold text-base-content sm:text-4xl lg:text-5xl">
-						Tata Kelola Keuangan dan Administrasi Sekolah
+			<section class="bg-canvas pb-8 pt-16 lg:pt-24" aria-labelledby="blog-heading">
+				<div class="mx-auto w-full max-w-[1200px] px-6">
+					<p class="eyebrow mb-5">Catatan &amp; Panduan Operasional</p>
+					<h1 id="blog-heading" class="max-w-3xl text-[2.5rem] leading-[1.12] tracking-[-0.021em] text-ink sm:text-[3.25rem]">
+						Tata kelola keuangan dan <span class="highlight">administrasi sekolah</span>
 					</h1>
-					<p class="mb-7 max-w-2xl text-base leading-relaxed text-base-content/75">
+					<p class="mt-6 max-w-2xl text-base leading-[1.69] text-warm">
 						Artikel praktis bagi bendahara, operator tata usaha, dan kepala sekolah seputar pembukuan kas, penataan tunggakan siswa, serta prosedur tutup buku bulanan.
 					</p>
 
-					<div class="flex flex-wrap items-center justify-between gap-4">
-						<div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori artikel">
-							<button type="button" class="btn btn-neutral min-h-11 px-4 text-sm font-bold" data-category="all" aria-pressed="true">
+					<div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-stone-line pt-6">
+						<div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter kategori artikel">
+							<button type="button" class="h-8 rounded-full border border-soot bg-soot px-3.5 text-[13px] font-medium text-neutral-content transition-colors" data-category="all" aria-pressed="true">
 								Semua ({posts.length})
 							</button>
 							{categories.map((cat) => (
 								<button
 									type="button"
-									class="btn btn-outline min-h-11 border-base-300 bg-base-100 px-4 text-sm font-bold"
+									class="h-8 rounded-full border border-stone-line bg-white px-3.5 text-[13px] font-normal text-ink transition-colors hover:bg-canvas"
 									data-category={cat}
 									aria-pressed="false"
 								>
@@ -59,7 +57,7 @@ const blogDescription =
 							<input
 								type="search"
 								id="blog-search-input"
-								class="input input-bordered min-h-11 w-full bg-base-100 text-sm"
+								class="input h-9 min-h-9 w-full border-stone-muted bg-white px-3 text-[13px] text-ink placeholder:text-ash"
 								placeholder="Cari topik panduan..."
 								autocomplete="off"
 							/>
@@ -68,43 +66,39 @@ const blogDescription =
 				</div>
 			</section>
 
-			<section class="bg-base-200 py-12 lg:py-16" aria-label="Daftar artikel panduan">
-				<div class="mx-auto max-w-6xl px-4 sm:px-6">
-					<div class="space-y-4" id="articles-list">
+			<section class="bg-canvas py-12 lg:py-16" aria-label="Daftar artikel panduan">
+				<div class="mx-auto w-full max-w-[1200px] px-6">
+					<div class="flex flex-col gap-3" id="articles-list">
 						{posts.map((post, idx) => {
-							const isFeatured = idx === 0;
 							const numberLabel = String(idx + 1).padStart(2, '0');
 							return (
 								<article
-									class:list={[
-										'card card-border border-base-300 bg-base-100',
-										{ 'border-l-4 border-l-primary': isFeatured },
-									]}
+									class="rounded-[10px] border border-stone-line bg-white shadow-card"
 									data-post-card
 									data-category={post.data.category}
 									data-search={`${post.data.title} ${post.data.description} ${post.data.category}`.toLowerCase()}
 								>
-									<div class="card-body grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-start md:gap-6">
-										<div class="flex flex-wrap items-center gap-x-4 gap-y-1 md:col-span-3 md:flex-col md:items-start">
-											<span class="font-display tabular-nums text-2xl font-bold text-secondary">{numberLabel}</span>
-											<span class="badge badge-outline border-base-300 text-xs font-bold text-base-content">
+									<div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-start md:gap-6">
+										<div class="flex flex-wrap items-center gap-x-4 gap-y-2 md:col-span-3 md:flex-col md:items-start">
+											<span class="font-display tabular-nums text-[2rem] leading-none tracking-[-0.025em] text-ash">{numberLabel}</span>
+											<span class="badge badge-outline h-auto rounded-full border-stone-line px-2.5 py-1 text-[11px] font-normal text-warm">
 												{post.data.category}
 											</span>
-											<span class="text-xs text-base-content/70">
+											<span class="text-[11px] text-ash">
 												<FormattedDate date={post.data.pubDate} />
 											</span>
 										</div>
 
 										<div class="md:col-span-9">
-											<h2 class="mb-2 text-xl font-bold sm:text-2xl">
-												<a href={`/blog/${post.id}/`} class="text-base-content no-underline hover:text-primary hover:underline">
+											<h2 class="mb-2 text-xl leading-[1.22] tracking-[-0.017em]">
+												<a href={`/blog/${post.id}/`} class="text-ink no-underline transition-colors hover:text-cyan-edge">
 													{post.data.title}
 												</a>
 											</h2>
-											<p class="mb-4 max-w-2xl text-sm leading-relaxed text-base-content/75 sm:text-base">
+											<p class="mb-5 max-w-2xl text-[13px] leading-relaxed text-warm">
 												{post.data.description}
 											</p>
-											<a href={`/blog/${post.id}/`} class="btn btn-outline min-h-11 border-base-300 px-4 text-sm font-bold">
+											<a href={`/blog/${post.id}/`} class="btn btn-outline h-8 min-h-8 border-stone-line px-3.5 text-[11px] text-ink">
 												Baca Panduan
 											</a>
 										</div>
@@ -114,29 +108,29 @@ const blogDescription =
 						})}
 					</div>
 
-					<div class="mt-4 flex flex-wrap items-center justify-between gap-4 border border-dashed border-base-300 bg-base-100 p-6" id="blog-empty-state" hidden>
+					<div class="mt-3 flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-dashed border-stone-muted bg-canvas p-6" id="blog-empty-state" hidden>
 						<div>
-							<p class="font-bold text-base-content">Tidak ada artikel yang sesuai filter</p>
-							<p class="text-sm text-base-content/75">
+							<p class="text-[13px] font-medium text-ink">Tidak ada artikel yang sesuai filter</p>
+							<p class="text-[13px] text-warm">
 								Ubah kata kunci pencarian atau tampilkan kembali seluruh kategori panduan sekolah.
 							</p>
 						</div>
-						<button type="button" class="btn btn-primary min-h-11 font-bold" id="blog-reset-btn">
+						<button type="button" class="btn btn-primary h-8 min-h-8 px-3.5 text-[11px]" id="blog-reset-btn">
 							Tampilkan Semua Artikel
 						</button>
 					</div>
 
-					<aside class="mt-10 flex flex-wrap items-center justify-between gap-6 bg-neutral p-7 text-neutral-content" aria-label="Ajakan demo SIMKAS Ideya">
+					<aside class="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[10px] bg-soot p-8 text-neutral-content" aria-label="Ajakan demo SIMKAS Ideya">
 						<div class="max-w-xl">
-							<p class="mb-1 text-xs font-bold uppercase tracking-wide text-accent">Implementasi di Sekolah Anda</p>
-							<h2 class="mb-2 text-2xl font-bold text-neutral-content">
+							<p class="mb-1 text-[11px] uppercase tracking-[0.08em] text-sky-wash/70">Implementasi di Sekolah Anda</p>
+							<h2 class="mb-2 text-2xl leading-[1.22] tracking-[-0.017em] text-neutral-content">
 								Ingin melihat alur pencatatan ini berjalan langsung di web?
 							</h2>
-							<p class="text-sm text-neutral-content/80">
+							<p class="text-[13px] leading-relaxed text-neutral-content/70">
 								Jadwalkan sesi demo singkat bersama tim SIMKAS Ideya sesuai jenjang dan struktur biaya sekolah Anda.
 							</p>
 						</div>
-						<a href="/#minta-demo" class="btn btn-primary min-h-12 px-6 font-bold">
+						<a href="/#minta-demo" class="btn btn-primary h-10 min-h-10 px-4 text-sm">
 							Jadwalkan Demo Sekolah
 						</a>
 					</aside>
@@ -179,10 +173,15 @@ const blogDescription =
 				const syncButtons = () => {
 					buttons.forEach((btn) => {
 						const active = btn.getAttribute('data-category') === activeCategory;
-						btn.classList.toggle('btn-neutral', active);
-						btn.classList.toggle('btn-outline', !active);
-						btn.classList.toggle('border-base-300', !active);
-						btn.classList.toggle('bg-base-100', !active);
+						btn.classList.toggle('bg-soot', active);
+						btn.classList.toggle('text-neutral-content', active);
+						btn.classList.toggle('border-soot', active);
+						btn.classList.toggle('font-medium', active);
+						btn.classList.toggle('bg-white', !active);
+						btn.classList.toggle('text-ink', !active);
+						btn.classList.toggle('border-stone-line', !active);
+						btn.classList.toggle('font-normal', !active);
+						btn.classList.toggle('hover:bg-canvas', !active);
 						btn.setAttribute('aria-pressed', String(active));
 					});
 				};

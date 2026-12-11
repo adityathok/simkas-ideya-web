@@ -13,69 +13,67 @@ const { title, description, category = 'Tata Kelola Sekolah', pubDate, updatedDa
 ---
 
 <!doctype html>
-<html lang="id" data-theme="corporate">
+<html lang="id" data-theme="simkas">
 	<head>
 		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} image={heroImage} />
 	</head>
 
-	<body class="bg-base-100 text-base-content">
+	<body>
 		<Header />
 
-		<main id="konten-utama" class="bg-base-200 px-4 py-8 sm:px-6 lg:py-14">
+		<main id="konten-utama" class="bg-canvas px-6 py-12 lg:py-16">
 			<div class="mx-auto max-w-3xl">
-				<nav class="breadcrumbs mb-5 text-sm" aria-label="Navigasi artikel">
-					<ul>
-						<li><a href="/">Beranda</a></li>
-						<li><a href="/blog">Blog</a></li>
-						<li class="text-base-content/75">{category}</li>
-					</ul>
+				<nav class="mb-6 flex flex-wrap items-center gap-2 text-[11px] text-ash" aria-label="Navigasi artikel">
+					<a href="/" class="text-warm no-underline transition-colors hover:text-ink">Beranda</a>
+					<span aria-hidden="true">/</span>
+					<a href="/blog" class="text-warm no-underline transition-colors hover:text-ink">Blog</a>
+					<span aria-hidden="true">/</span>
+					<span>{category}</span>
 				</nav>
 
-				<article class="card card-border border-base-300 bg-base-100">
-					<div class="card-body p-6 sm:p-10">
-						<header class="mb-6 border-b border-base-300 pb-6">
-							<div class="mb-3 flex flex-wrap items-center gap-2 text-sm">
-								<span class="badge badge-outline border-base-300 font-bold text-base-content">{category}</span>
-								<span class="text-base-content/50" aria-hidden="true">·</span>
-								<span class="text-base-content/75">
-									<FormattedDate date={pubDate} />
-								</span>
-								{updatedDate && (
-									<>
-										<span class="text-base-content/50" aria-hidden="true">·</span>
-										<span class="text-base-content/75">
-											Diperbarui <FormattedDate date={updatedDate} />
-										</span>
-									</>
-								)}
-							</div>
-
-							<h1 class="mb-3 text-2xl font-bold leading-tight text-base-content sm:text-4xl">{title}</h1>
-							<p class="text-base leading-relaxed text-base-content/75">{description}</p>
-						</header>
-
-						{heroImage && (
-							<div class="mb-6">
-								<Image width={960} height={480} src={heroImage} alt={title} class="w-full border border-base-300" />
-							</div>
-						)}
-
-						<div class="article-prose text-base text-base-content/90">
-							<slot />
+				<article class="rounded-[10px] border border-stone-line bg-white p-6 shadow-card sm:p-10">
+					<header class="mb-8 border-b border-stone-line pb-7">
+						<div class="mb-4 flex flex-wrap items-center gap-2 text-[11px]">
+							<span class="badge badge-outline h-auto rounded-full border-stone-line px-2.5 py-1 text-[11px] font-normal text-warm">{category}</span>
+							<span class="text-ash" aria-hidden="true">·</span>
+							<span class="text-ash">
+								<FormattedDate date={pubDate} />
+							</span>
+							{updatedDate && (
+								<>
+									<span class="text-ash" aria-hidden="true">·</span>
+									<span class="text-ash">
+										Diperbarui <FormattedDate date={updatedDate} />
+									</span>
+								</>
+							)}
 						</div>
+
+						<h1 class="mb-3 text-[2rem] leading-[1.12] tracking-[-0.021em] text-ink sm:text-[2.5rem]">{title}</h1>
+						<p class="text-base leading-[1.69] text-warm">{description}</p>
+					</header>
+
+					{heroImage && (
+						<div class="mb-8">
+							<Image width={960} height={480} src={heroImage} alt={title} class="w-full rounded-[10px] border border-stone-line" />
+						</div>
+					)}
+
+					<div class="article-prose text-sm leading-[1.7] text-warm">
+						<slot />
 					</div>
 				</article>
 
-				<aside class="mt-6 flex flex-wrap items-center justify-between gap-4 bg-neutral p-6 text-neutral-content" aria-label="Langkah selanjutnya">
+				<aside class="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[10px] bg-soot p-7 text-neutral-content" aria-label="Langkah selanjutnya">
 					<div class="max-w-md">
-						<p class="mb-1 text-xs font-bold uppercase tracking-wide text-accent">SIMKAS Ideya</p>
-						<h2 class="text-xl font-bold text-neutral-content">
+						<p class="mb-1 text-[11px] uppercase tracking-[0.08em] text-sky-wash/70">SIMKAS Ideya</p>
+						<h2 class="text-xl leading-[1.22] tracking-[-0.017em] text-neutral-content">
 							Butuh sistem yang mendukung alur pembukuan ini di sekolah Anda?
 						</h2>
 					</div>
 					<div class="flex flex-wrap gap-2.5">
-						<a href="/#minta-demo" class="btn btn-primary min-h-11 font-bold">Ajukan Demo Sekolah</a>
-						<a href="/blog" class="btn btn-outline min-h-11 border-neutral-content/35 text-neutral-content font-bold">
+						<a href="/#minta-demo" class="btn btn-primary h-9 min-h-9 px-4 text-[13px]">Ajukan Demo Sekolah</a>
+						<a href="/blog" class="btn btn-outline h-9 min-h-9 border-neutral-content/30 px-4 text-[13px] text-neutral-content">
 							Lihat Artikel Lain
 						</a>
 					</div>
