@@ -1,0 +1,162 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
+
+const audiences = [
+	{
+		role: 'Bendahara & Operator Kasir',
+		task: 'Mencatat penerimaan kasir, tagihan, tabungan, dan pengeluaran operasional ke pos yang benar, lalu menutup buku setiap akhir bulan.',
+	},
+	{
+		role: 'Operator Data & Tata Usaha',
+		task: 'Merawat data induk siswa, wali, kelas, pegawai, arsip digital, dan formulir PPDB yang dipakai sekolah.',
+	},
+	{
+		role: 'Kepala Sekolah, Pemilik & Yayasan',
+		task: 'Memantau kas, realisasi anggaran, tunggakan, presensi, dan laporan lintas unit tanpa menunggu rekap fisik dari meja bendahara.',
+	},
+	{
+		role: 'Siswa & Wali Murid',
+		task: 'Membuka tagihan, membayar transfer atau QRIS, memeriksa tabungan, nilai tahfiz, karakter, dan pengumuman dari ponsel.',
+	},
+];
+
+const principles = [
+	{
+		title: 'Satu pintu data',
+		body: 'Data siswa, tagihan, transaksi kas, presensi, dan nilai disimpan di satu basis data. Tidak ada angka berbeda antara file kelas, buku kas, dan laporan bulanan.',
+	},
+	{
+		title: 'Pos dana dan peran terpisah',
+		body: 'Setiap transaksi dikunci ke akun dan sumber dananya, sedangkan menu mengikuti peran pengguna. Dana BOS, komite, dan kas yayasan dilaporkan terpisah.',
+	},
+	{
+		title: 'Bukti yang bisa ditelusuri',
+		body: 'Kwitansi bernomor, bukti transfer yang disetujui admin, log aktivitas pengguna, dan arsip digital dengan tautan bertanda tangan memudahkan pemeriksaan internal.',
+	},
+	{
+		title: 'Laporan siap audit',
+		body: 'Neraca, laba rugi, arus kas, dan perubahan modal dibentuk dari jurnal kas yang sama, dengan filter bulan dan ekspor Excel atau PDF.',
+	},
+];
+
+const steps = [
+	{
+		step: '01',
+		title: 'Sesi pengenalan',
+		body: 'Tim memetakan jenjang, unit, struktur biaya, alur loket, dan modul yang diprioritaskan, baik keuangan, PPDB, presensi, maupun portal siswa.',
+	},
+	{
+		step: '02',
+		title: 'Penyiapan data awal',
+		body: 'Data siswa, rombel, pegawai, dan saldo awal diimpor dari spreadsheet sekolah; peran dan menu tiap akun disiapkan bersama operator.',
+	},
+	{
+		step: '03',
+		title: 'Pendampingan pemakaian',
+		body: 'Bendahara, operator, dan pimpinan menjalankan satu siklus penuh, dari kasir harian dan PPDB sampai tutup buku bulan pertama.',
+	},
+];
+---
+
+<!doctype html>
+<html lang="id" data-theme="corporate">
+	<head>
+		<BaseHead
+			title={`Tentang ${SITE_TITLE} | ${SITE_TAGLINE}`}
+			description={`Latar belakang, pengguna, dan prinsip kerja ${SITE_TITLE}. ${SITE_DESCRIPTION}`}
+		/>
+	</head>
+
+	<body class="bg-base-100 text-base-content">
+		<Header />
+
+		<main id="konten-utama" tabindex="-1">
+			<section class="bg-base-100 py-12 lg:py-16" aria-labelledby="about-heading">
+				<div class="mx-auto max-w-6xl px-4 sm:px-6">
+					<p class="mb-3 border-l-3 border-primary pl-3 text-sm font-bold text-secondary">
+						Tentang Produk
+					</p>
+					<h1 id="about-heading" class="mb-5 max-w-3xl text-3xl font-bold leading-tight text-base-content sm:text-4xl lg:text-5xl">
+						Ruang kerja keuangan, kesiswaan, dan administrasi sekolah dalam satu aplikasi web.
+					</h1>
+					<p class="max-w-2xl text-base leading-relaxed text-base-content/75">
+						{SITE_TITLE} disusun untuk kantor sekolah yang pekerjaannya masih tersebar di banyak berkas: buku kas tulis tangan, spreadsheet tagihan per angkatan, absensi mesin, dan tumpukan formulir pendaftaran. Aplikasi ini menyatukan pencatatan itu, dari kasir dan laporan keuangan sampai PPDB dan portal wali murid, tanpa memaksa staf mengganti kebiasaan kerja kantor secara mendadak.
+					</p>
+				</div>
+			</section>
+
+			<section class="border-t border-base-300 bg-base-200 py-12 lg:py-16" aria-labelledby="audience-heading">
+				<div class="mx-auto max-w-6xl px-4 sm:px-6">
+					<h2 id="audience-heading" class="mb-3 text-2xl font-bold sm:text-3xl">Dipakai oleh empat kelompok pengguna</h2>
+					<p class="mb-8 max-w-2xl text-base text-base-content/75">
+						Satu sistem dengan sudut pandang berbeda. Setiap peran melihat menu dan wewenangnya sendiri, tetapi membaca angka yang sama.
+					</p>
+
+					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+						{audiences.map((item, idx) => (
+							<article class="card card-border border-base-300 bg-base-100">
+								<div class="card-body gap-3 p-6">
+									<span class="tabular-nums text-sm font-bold text-secondary">0{idx + 1}</span>
+									<h3 class="text-lg font-bold">{item.role}</h3>
+									<p class="text-sm leading-relaxed text-base-content/75">{item.task}</p>
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="border-t border-base-300 bg-base-100 py-12 lg:py-16" aria-labelledby="principles-heading">
+				<div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12">
+					<div class="lg:col-span-4">
+						<h2 id="principles-heading" class="mb-3 text-2xl font-bold sm:text-3xl">Prinsip yang kami pegang</h2>
+						<p class="text-base leading-relaxed text-base-content/75">
+							Keputusan rancangan diambil dari kebutuhan pemeriksaan keuangan dan administrasi sekolah, bukan dari tren perangkat lunak.
+						</p>
+					</div>
+
+					<dl class="grid grid-cols-1 gap-px border border-base-300 bg-base-300 sm:grid-cols-2 lg:col-span-8">
+						{principles.map((item) => (
+							<div class="bg-base-100 p-6">
+								<dt class="mb-2 text-base font-bold">{item.title}</dt>
+								<dd class="text-sm leading-relaxed text-base-content/75">{item.body}</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</section>
+
+			<section class="border-t border-base-300 bg-base-200 py-12 lg:py-16" aria-labelledby="start-heading">
+				<div class="mx-auto max-w-6xl px-4 sm:px-6">
+					<h2 id="start-heading" class="mb-3 text-2xl font-bold sm:text-3xl">Cara memulai</h2>
+					<p class="mb-8 max-w-2xl text-base text-base-content/75">
+						Penerapan berjalan bertahap agar pencatatan harian sekolah tidak pernah berhenti selama masa peralihan.
+					</p>
+
+					<ol class="grid grid-cols-1 border border-base-300 bg-base-100 md:grid-cols-3">
+						{steps.map((item, idx) => (
+							<li class:list={[
+								'border-b border-base-300 p-6 md:border-b-0',
+								idx < steps.length - 1 ? 'md:border-r' : '',
+							]}>
+								<span class="font-display tabular-nums mb-3 block text-2xl font-bold text-primary">{item.step}</span>
+								<h3 class="mb-2 text-base font-bold">{item.title}</h3>
+								<p class="text-sm leading-relaxed text-base-content/75">{item.body}</p>
+							</li>
+						))}
+					</ol>
+
+					<div class="mt-8 flex flex-wrap gap-3">
+						<a href="/#minta-demo" class="btn btn-primary min-h-12 px-6 font-bold">Jadwalkan Demo Sekolah</a>
+						<a href="/#modul" class="btn btn-outline min-h-12 border-base-300 px-6 font-bold">Lihat Cakupan Modul</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
